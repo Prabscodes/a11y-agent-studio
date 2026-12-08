@@ -1,5 +1,7 @@
 # Demo runbook and 1–2 minute video script
 
+A finished 1:54 video with narration and captions already exists. It uses the real rehearsal files and real grader results, plus one marked slot for a live Herdr clip; see `video/README.md`. This runbook is for recording that Herdr clip, or for re-recording the whole demo yourself.
+
 ## 0. One-time setup (about 10 minutes)
 
 ```bash

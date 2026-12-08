@@ -6,3 +6,6 @@ studio/tasks/*
 !studio/tasks/.gitkeep
 .DS_Store
 runs/
+video/*.mp4
+video/out/
+video/seg/

@@ -1,0 +1,16 @@
+*{box-sizing:border-box} html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0f1d17;color:#f3efe6;font-family:"DejaVu Sans",Arial,sans-serif}
+.slide{position:absolute;inset:0;padding:56px 72px 120px}
+h1{font-family:"DejaVu Serif",Georgia,serif;font-size:54px;margin:0 0 14px;color:#e8c27a} h2{font-family:"DejaVu Serif",Georgia,serif;font-size:38px;margin:0 0 22px;color:#e8c27a}
+.sub{font-size:24px;color:#cfd8d2}
+.cap{position:absolute;left:0;right:0;bottom:0;min-height:96px;background:rgba(0,0,0,.82);color:#fff;font-size:24px;line-height:1.35;padding:16px 80px;text-align:center;display:flex;align-items:center;justify-content:center}
+.tag{position:absolute;top:16px;right:20px;background:#e8c27a;color:#1b1b1b;font-size:15px;font-weight:700;padding:5px 12px;border-radius:14px}
+.doc{background:#fbf7f0;color:#2b2b2b;border-radius:10px;padding:22px 28px;font-size:19px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.doc .fn{font-family:"DejaVu Sans Mono",monospace;font-size:15px;color:#6b6358;margin-bottom:10px}
+.mono{font-family:"DejaVu Sans Mono",monospace}
+.verdict{font-family:"DejaVu Sans Mono",monospace;font-weight:700;font-size:30px;padding:6px 14px;border-radius:6px;display:inline-block}
+.rej{background:#b3261e;color:#fff} .app{background:#2e6b43;color:#fff}
+.fade{opacity:0;transition:opacity .6s} .show{opacity:1}
+mark{background:#ffe08a;padding:0 3px}
+.term{background:#111;color:#d6d6d6;font-family:"DejaVu Sans Mono",monospace;font-size:17px;line-height:1.5;border-radius:10px;padding:18px 22px;white-space:pre;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.g{color:#7ee787}.r{color:#ff7b72}.y{color:#e3b341}.b{color:#79c0ff}
+table{border-collapse:collapse;width:100%;font-size:20px} td,th{border-bottom:1px solid #35483f;padding:9px 12px;text-align:left} th{color:#e8c27a}
