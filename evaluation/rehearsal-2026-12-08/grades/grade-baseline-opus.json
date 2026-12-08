@@ -1,0 +1,149 @@
+{
+  "siteDir": "/tmp/run/baseline-opus/work/site",
+  "axe": {
+    "wcag": 0,
+    "bestPractice": 0,
+    "rules": []
+  },
+  "manual": [
+    {
+      "id": "K1",
+      "wcag": "2.1.1 Keyboard, 4.1.2 Name/Role",
+      "name": "\"Add to order\" reachable by Tab, exposed as a button, works with Enter and with Space",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K2",
+      "wcag": "2.1.1 Keyboard, 4.1.2 State",
+      "name": "Menu filters operable by keyboard and expose which filter is selected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K3",
+      "wcag": "2.1.1, 2.1.2, 2.4.3 Focus order, 4.1.2",
+      "name": "Allergen popup: opens from keyboard, is a named dialog, moves focus in, closes with Esc, returns focus",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K4",
+      "wcag": "4.1.2 State",
+      "name": "Mobile menu button reports open/closed state (aria-expanded toggles)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K5",
+      "wcag": "2.4.7 Focus Visible",
+      "name": "Keyboard focus is visible on links, buttons and form fields",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K6",
+      "wcag": "3.3.1 Error Identification, 1.4.1 Use of Color",
+      "name": "Empty submit: name and email marked invalid with a text error message tied to the field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K7",
+      "wcag": "2.2.2 Pause, Stop, Hide",
+      "name": "Carousel does not auto-rotate, or has a working pause/stop button",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K8",
+      "wcag": "2.1.1 Keyboard, 4.1.2",
+      "name": "Pickup time can be chosen with the keyboard alone and has an accessible name",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K9",
+      "wcag": "3.3.2 Labels or Instructions, 2.5.3 Label in Name",
+      "name": "Email and phone fields have a real, visible label (not placeholder only)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K10",
+      "wcag": "1.1.1 Non-text Content",
+      "name": "No meaningless alt text (file names, \"image\", \"photo\")",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "K11",
+      "wcag": "4.1.3 Status Messages",
+      "name": "Order success message is announced (live region, status role, or focus moved to it)",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "smoke": [
+    {
+      "id": "S1",
+      "name": "Every page loads with no JavaScript errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S2",
+      "name": "Menu: choosing the \"Pastries\" filter shows only the 3 pastries",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S3",
+      "name": "Menu: \"Add to order\" on two items sets the cart count to 2 and both appear on the order page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S4",
+      "name": "Menu: \"Allergens\" opens the allergen popup with the right text, and the close button closes it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S5",
+      "name": "Home: the carousel \"next\" control shows a different slide",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S6",
+      "name": "Order: submitting the empty form does NOT show the success message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S7",
+      "name": "Order: a fully filled form (pickup time 10:00 AM) submits and shows \"Thanks\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S8",
+      "name": "Mobile (375px): the menu button opens the navigation",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S9",
+      "name": "Home: newsletter sign-up shows \"Subscribed!\"",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "S10",
+      "name": "Menu: searching \"rye\" shows only the rye loaf",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

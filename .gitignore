@@ -1,0 +1,7 @@
+node_modules/
+studio/work/site/
+studio/output/*
+!studio/output/.gitkeep
+studio/tasks/*
+!studio/tasks/.gitkeep
+.DS_Store

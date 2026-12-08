@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu — Harbor &amp; Pine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img src="img/logo.svg" width="160" height="48" alt="Harbor &amp; Pine Bakery"></a>
+      <button type="button" class="burger" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" >Home</a>
+        <a href="menu.html" class="current" aria-current="page">Menu</a>
+        <a href="order.html" >Order ahead</a>
+        <a href="order.html" class="cart"><img src="img/bag.svg" width="22" height="22" alt=""><span class="sr-only">Order: </span><span id="cart-count">0</span><span class="sr-only"> items</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <div class="wrap">
+    <h1>Our menu</h1>
+    <label for="menu-search" class="sr-only">Search the menu</label>
+    <input class="search" id="menu-search" type="search" placeholder="Search the menu">
+    <div class="filters" role="group" aria-label="Filter menu">
+      <button type="button" class="tab active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="tab" data-filter="bread" aria-pressed="false">Breads</button>
+      <button type="button" class="tab" data-filter="pastry" aria-pressed="false">Pastries</button>
+    </div>
+    <div class="grid">
+      <div class="card product" data-category="bread"><img src="img/sourdough.svg" alt=""><div class="body"><h2>Country sourdough</h2><p class="muted">Our house loaf, naturally leavened.</p><span class="price">$9.50</span><br><button type="button" class="add-btn" data-name="Country sourdough" data-price="9.50" aria-label="Add to order: Country sourdough">Add to order</button><button type="button" class="allergen-link" data-name="Country sourdough" data-allergens="Wheat, rye." aria-label="Allergens for Country sourdough">Allergens</button></div></div>
+      <div class="card product" data-category="bread"><img src="img/baguette.svg" alt=""><div class="body"><h2>Harbor baguette</h2><p class="muted">Crackly crust, open crumb.</p><span class="price">$4.25</span><br><button type="button" class="add-btn" data-name="Harbor baguette" data-price="4.25" aria-label="Add to order: Harbor baguette">Add to order</button><button type="button" class="allergen-link" data-name="Harbor baguette" data-allergens="Wheat." aria-label="Allergens for Harbor baguette">Allergens</button></div></div>
+      <div class="card product" data-category="bread"><img src="img/rye.svg" alt=""><div class="body"><h2>Dark harbor rye</h2><p class="muted">40% rye with caraway.</p><span class="price">$8.75</span><br><button type="button" class="add-btn" data-name="Dark harbor rye" data-price="8.75" aria-label="Add to order: Dark harbor rye">Add to order</button><button type="button" class="allergen-link" data-name="Dark harbor rye" data-allergens="Rye, wheat, caraway." aria-label="Allergens for Dark harbor rye">Allergens</button></div></div>
+      <div class="card product" data-category="pastry"><img src="img/croissant.svg" alt=""><div class="body"><h2>Butter croissant</h2><p class="muted">Laminated with cultured butter.</p><span class="price">$3.95</span><br><button type="button" class="add-btn" data-name="Butter croissant" data-price="3.95" aria-label="Add to order: Butter croissant">Add to order</button><button type="button" class="allergen-link" data-name="Butter croissant" data-allergens="Wheat, milk, egg." aria-label="Allergens for Butter croissant">Allergens</button></div></div>
+      <div class="card product" data-category="pastry"><img src="img/cinnamon.svg" alt=""><div class="body"><h2>Cardamom cinnamon knot</h2><p class="muted">Glazed with orange syrup.</p><span class="price">$4.50</span><br><button type="button" class="add-btn" data-name="Cardamom cinnamon knot" data-price="4.50" aria-label="Add to order: Cardamom cinnamon knot">Add to order</button><button type="button" class="allergen-link" data-name="Cardamom cinnamon knot" data-allergens="Wheat, milk, egg, orange." aria-label="Allergens for Cardamom cinnamon knot">Allergens</button></div></div>
+      <div class="card product" data-category="pastry"><img src="img/eclair.svg" alt=""><div class="body"><h2>Espresso éclair</h2><p class="muted">Choux with coffee crème.</p><span class="price">$5.25</span><br><button type="button" class="add-btn" data-name="Espresso éclair" data-price="5.25" aria-label="Add to order: Espresso éclair">Add to order</button><button type="button" class="allergen-link" data-name="Espresso éclair" data-allergens="Wheat, milk, egg, coffee." aria-label="Allergens for Espresso éclair">Allergens</button></div></div>
+    </div>
+  </div>
+  </main>
+  <div class="modal-backdrop" id="allergen-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="allergen-title">
+      <button type="button" class="close" aria-label="Close"><span aria-hidden="true">×</span></button>
+      <h2 id="allergen-title">Allergens</h2>
+      <p id="allergen-text"></p>
+      <p class="muted">All items are made in a kitchen that handles nuts and sesame.</p>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>
+      <div class="social">
+        <a href="https://instagram.com/" aria-label="Instagram"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#2f4a3a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#2f4a3a" stroke-width="2"/></svg></a>
+        <a href="https://facebook.com/" aria-label="Facebook"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#2f4a3a"/></svg></a>
+      </div>
+      
+      <p>© 2026 Harbor &amp; Pine Bakery.</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

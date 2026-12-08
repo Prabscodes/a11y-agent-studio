@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Order — Harbor & Pine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img src="img/logo.svg" width="160" height="48"></a>
+      <button class="burger" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav">
+        <a href="index.html" >Home</a>
+        <a href="menu.html" >Menu</a>
+        <a href="order.html" class="current">Order ahead</a>
+        <a href="order.html" class="cart"><img src="img/bag.svg" width="22" height="22"><span id="cart-count">0</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <h1>Order ahead</h1>
+    <p class="muted">Order by 6pm for pickup the next day. Fields marked <span class="req">*</span> are required.</p>
+    <h3>Your order</h3>
+    <ul id="order-summary"></ul>
+    <form id="order-form" novalidate>
+      <div class="form-row"><label>Full name <span class="req">*</span></label><input id="name" name="name" type="text"></div>
+      <div class="form-row"><input id="email" name="email" type="email" placeholder="Email *"></div>
+      <div class="form-row"><input id="phone" name="phone" type="tel" placeholder="Phone *"></div>
+      <div class="form-row"><label for="pickup_date">Pickup date <span class="req">*</span></label><input id="pickup_date" name="pickup_date" type="date"></div>
+      <div class="form-row">
+        <label>Pickup time <span class="req">*</span></label>
+        <div class="dropdown" data-pickup-time>
+          <div class="selected">Choose a time</div>
+          <div class="options">
+            <div class="option">8:00 AM</div><div class="option">10:00 AM</div><div class="option">12:00 PM</div><div class="option">2:00 PM</div>
+          </div>
+        </div>
+        <input type="hidden" id="pickup_time" name="pickup_time">
+      </div>
+      <div class="form-row">
+        <select name="location"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>
+      </div>
+      <div class="form-row"><label for="notes">Notes for the baker</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+      <button class="btn" type="submit">Place order</button>
+      <div class="success" id="order-success">Thanks! Your order is in. We will text you when it is ready.</div>
+    </form>
+  </div>
+  <div class="site-footer">
+    <div class="wrap">
+      <p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>
+      <div class="social">
+        <a href="https://instagram.com/"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#2f4a3a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#2f4a3a" stroke-width="2"/></svg></a>
+        <a href="https://facebook.com/"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#2f4a3a"/></svg></a>
+      </div>
+      
+      <p>© 2026 Harbor &amp; Pine Bakery. <a href="#">Click here</a> for our privacy policy.</p>
+    </div>
+  </div>
+  <script src="js/site.js"></script>
+</body>
+</html>

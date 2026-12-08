@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order — Harbor & Pine</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img src="img/logo.svg" width="160" height="48" alt="Harbor &amp; Pine Bakery, home"></a>
+      <button class="burger" aria-expanded="false" aria-controls="main-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="main-nav" aria-label="Main">
+        <a href="index.html" >Home</a>
+        <a href="menu.html" >Menu</a>
+        <a href="order.html" class="current">Order ahead</a>
+        <a href="order.html" class="cart"><img src="img/bag.svg" width="22" height="22" alt="Your order, items:"><span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <div class="wrap">
+    <h1>Order ahead</h1>
+    <p class="muted">Order by 6pm for pickup the next day. Fields marked <span class="req">*</span> are required.</p>
+    <h2>Your order</h2>
+    <ul id="order-summary"></ul>
+    <form id="order-form" novalidate>
+      <div class="form-row"><label for="name">Full name <span class="req">*</span></label><input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required><span class="error" id="name-error"></span></div>
+      <div class="form-row"><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required><span class="error" id="email-error"></span></div>
+      <div class="form-row"><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" required><span class="error" id="phone-error"></span></div>
+      <div class="form-row"><label for="pickup_date">Pickup date <span class="req">*</span></label><input id="pickup_date" name="pickup_date" type="date" aria-describedby="pickup_date-error" required><span class="error" id="pickup_date-error"></span></div>
+      <div class="form-row">
+        <label for="pickup_time">Pickup time <span class="req">*</span></label>
+        <select id="pickup_time" name="pickup_time" aria-describedby="pickup_time-error" required><option value="">Choose a time</option><option>8:00 AM</option><option>10:00 AM</option><option>12:00 PM</option><option>2:00 PM</option></select><span class="error" id="pickup_time-error"></span>
+      </div>
+      <div class="form-row">
+        <label for="location">Pickup location</label><select id="location" name="location"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>
+      </div>
+      <div class="form-row"><label for="notes">Notes for the baker</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+      <button class="btn" type="submit">Place order</button>
+      <div class="success" id="order-success" role="status">Thanks! Your order is in. We will text you when it is ready.</div>
+    </form>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>
+      <div class="social">
+        <a href="https://instagram.com/" aria-label="Harbor &amp; Pine on Instagram"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#2f4a3a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#2f4a3a" stroke-width="2"/></svg></a>
+        <a href="https://facebook.com/" aria-label="Harbor &amp; Pine on Facebook"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#2f4a3a"/></svg></a>
+      </div>
+      
+      <p>© 2026 Harbor &amp; Pine Bakery. Read our <a href="#">privacy policy</a>.</p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>
