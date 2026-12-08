@@ -20,6 +20,8 @@ function serve(rootDir) {
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
       fs.createReadStream(file).pipe(res);
     });
+    // If a sandbox forbids opening a local port, fall back to file:// automatically.
+    server.on('error', (e) => { console.error(`(local server unavailable: ${e.code}; using file:// instead)`); resolve({ server: { close() {} }, base: 'file://' + root }); });
     server.listen(0, '127.0.0.1', () => resolve({ server, base: `http://127.0.0.1:${server.address().port}` }));
   });
 }

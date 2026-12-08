@@ -9,6 +9,7 @@ Write the report the bakery owner will read: what was wrong, what we fixed, how 
 - Your task file `tasks/04-report.md`.
 - `output/findings.md`, every `output/fix-notes-round-*.md`, every `output/review-round-*.md` (the last one must say `VERDICT: APPROVE`; if not, stop and set your task to `BLOCKED`).
 - `output/axe-before.json` and `output/axe-after.json` if present (use `wcagCount` and `bestPracticeCount`).
+- On a revision task: `output/report-review-round-M.md`. Every numbered P item in it is mandatory.
 
 ## Output
 Write `output/client-report.md`, under about 700 words, with these sections:

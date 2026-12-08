@@ -1,72 +1,67 @@
 # Demo runbook and 1–2 minute video script
 
-The full team run takes about 10–20 minutes. Record the whole thing, then cut it down to the moments below (or speed it up). Say in the video that it is sped up.
-
-## 0. One-time setup (about 15 minutes)
+## 0. One-time setup (about 10 minutes)
 
 ```bash
 git clone <your repo> a11y-studio && cd a11y-studio
 npm install
-npx playwright install chromium        # browser for axe and the tests
-node studio/tools/smoke.js studio/client-site      # expect 10/10
-node studio/tools/audit.js studio/client-site      # expect 73 WCAG violations
+npx playwright install chromium
+scripts/preflight.sh          # free checks: node, browser, herdr, claude, codex
+scripts/preflight.sh --ai     # optional: one tiny real run per AI tool (a few cents)
 ```
 
-You need: Herdr (`herdr --version`), Claude Code (`claude`, signed in), and Codex (`codex`, signed in). Optional but useful: `herdr integration install claude` and `herdr integration install codex`, which improve agent status detection.
+You need Herdr, Claude Code (signed in) and Codex CLI (signed in). These are optional but help Herdr show agent status: `herdr integration install claude` and `herdr integration install codex`.
 
-**Do a full practice run before recording.** Then reset with:
-```bash
-rm -rf studio/work/site studio/tasks/*.md studio/output/*.md studio/output/*.json
-```
+`preflight.sh --ai` answers the main open question: can Codex sign in, run commands and launch the test browser inside its sandbox? If the Codex line fails:
+1. Run `CODEX_SANDBOX=danger-full-access scripts/preflight.sh --ai`. Only do this in this demo folder on your own machine.
+2. If that works, run the demo with the same variable set, and mention it in the write-up.
+3. If Codex won't cooperate at all, switch the reviewer to OpenCode: `REVIEWER_TOOL=opencode`. Check the model id with `opencode models` and set `OPENCODE_MODEL` if it differs from `zai-coding-plan/glm-5.4`. You still have two AI tools, because the auditor stays on Codex. If Codex fails completely, also set `AUDITOR_TOOL=opencode`.
 
-**If Codex cannot launch the browser** (its sandbox can block local ports or Chromium), first try `A11Y_FILE_MODE=1` (the agents already know this flag from `AGENTS.md`). If it still fails, change `CODEX_ARGS` in `scripts/start-team.sh` to a less restrictive sandbox mode, and say so in the write-up.
-
-## 1. Start Herdr and the team
+## 1. Practice run (do this once before recording)
 
 ```bash
-cd a11y-studio/studio
-herdr                       # opens the Herdr workspace
-# inside the Herdr pane:
-../scripts/start-team.sh    # splits panes, starts auditor/reviewer (Codex) and fixer/reporter (Claude Code)
-claude                      # this pane becomes the coordinator
+herdr                     # opens Herdr
+# inside the Herdr pane, from the repo root:
+scripts/run-demo.sh
 ```
 
-If an agent asks to trust the folder or to approve something on first start, answer it in that pane before continuing.
+That single command:
+1. Clears old output.
+2. Starts the auditor and reviewer (Codex) and the fixer and reporter (Claude Code) in 4 panes.
+3. Opens a **"baseline + grading"** tab, where the single-prompt run happens in parallel and the grader waits.
+4. Turns your pane into the coordinator, with the boss's request already sent.
 
-## 2. Kickoff prompt to the coordinator (the only agent you talk to)
+The first time, an agent may ask you to trust the folder or approve a command. Answer it in that agent's pane. If the coordinator says an agent is blocked, answer that agent, then tell the coordinator "done".
 
-> You are the coordinator. Read roles/coordinator.md and CLIENT-BRIEF.md. New client: Harbor & Pine Bakery. A customer couldn't place an order with her keyboard and screen reader. Audit their site for accessibility barriers, get them fixed and independently reviewed, and give me the client report. Run the whole workflow through the team in Herdr.
+When the client report is approved, the grading tab prints the comparison table and saves it to `runs/comparison.md`.
 
-## 3. While it runs: what to capture
+To reset between runs: `scripts/reset.sh`. To do a dry run without Herdr: `DEMO_HEADLESS=1 scripts/run-demo.sh`.
 
-- The coordinator writing `tasks/01-audit.md` and running `herdr agent prompt auditor …`.
-- The auditor pane (Codex) running `audit.js` and `keyboard-walk.js`.
-- `output/findings.md` opening, with the summary table.
-- The fixer pane (Claude Code) editing `work/site`.
-- **The key moment:** `output/review-round-1.md` with `VERDICT: REJECT` and an R item. Then `tasks/02-fix-round-2.md` appearing, and the fixer addressing it.
-- `review-round-2.md` with `VERDICT: APPROVE`, and the coordinator's summary.
+## 2. Recording
 
-If round 1 is approved and nothing is sent back, keep it honest. Show the APPROVE, and say in the video that in the rehearsal the reviewer rejected round 1 for an invisible focus stop (show `evaluation/rehearsal-2026-12-08/team/output/review-round-1.md`). Do **not** plant a bad fix without saying so.
+A full run takes about 15–25 minutes. Record the whole screen, then cut it down to the moments in the shot list, or speed it up and say so in the video.
 
-## 4. Baseline (record separately, a few seconds in the video)
+What to capture:
+- The 5-pane Herdr layout, with agent names visible in the sidebar.
+- The coordinator writing `tasks/01-audit.md`, then the `[dispatch] herdr agent prompt auditor …` line.
+- The auditor running `audit.js` and `keyboard-walk.js`, then the summary table in `output/findings.md`.
+- The fixer editing `work/site`.
+- **Send-back moments:** `output/review-round-1.md` or `output/report-review-round-1.md` showing `VERDICT: REJECT`, the new round's task file appearing, and the fix.
+- The final APPROVE, the coordinator's summary, and the comparison table in the grading tab.
 
-Follow `evaluation/baseline-prompt.md`. Then grade both:
-```bash
-node evaluation/grade.js studio/work/site
-node evaluation/grade.js /tmp/baseline/work/site
-```
+**If nothing gets sent back on the take you record,** keep it honest. Show the APPROVE, then show the rehearsal's real rejections (`evaluation/rehearsal-2026-12-08/team/output/review-round-1.md` and `report-review-round-1.md`), and say that's what they are. Don't plant a bad fix without disclosing it.
 
-## 5. Video shot list (target 1:45)
+## 3. Shot list (target 1:45)
 
 | Time | Show | Say (roughly) |
 |---|---|---|
-| 0:00–0:12 | Bakery site; Tab key skips the "Add to order" buttons | "I run a one-person accessibility studio. My client's bakery site can't be used with a keyboard: you can't even reach Add to order." |
-| 0:12–0:30 | Herdr: coordinator plus 4 panes, labels visible | "My team runs in Herdr: a coordinator I talk to, a Codex auditor and reviewer, and a Claude Code fixer and report writer. Each has its own instruction file." |
-| 0:30–0:45 | Kickoff prompt; task file created; `herdr agent prompt auditor` | "I give one request. The coordinator writes a task file per role and hands them off. Nobody copies work by hand." |
-| 0:45–1:00 | findings.md table; fixer editing | "The auditor finds 19 barriers with evidence, including ones automated scanners miss. The fixer patches them." |
-| 1:00–1:20 | review-round-1: `VERDICT: REJECT` R1; fixer round 2; APPROVE | "The reviewer, a different AI, re-tests everything and sends it back: a keyboard focus stop you can't see. Round 2 fixes it and gets approved." |
-| 1:20–1:40 | Comparison table from WRITEUP section 5 | "Against a single prompt: both got the scanner to zero. The team fixed one real defect the single prompts missed, and a single Sonnet prompt shipped a broken pause button. But the team took several times longer, so its value is verification, not raw fixing." |
-| 1:40–1:50 | client-report.md | "The owner gets a plain-English report: what changed, how it was checked, and what still needs a human. No compliance claims." |
+| 0:00–0:12 | Bakery site; pressing Tab skips "Add to order" | "I run a one-person accessibility studio. My client's bakery site can't be used with a keyboard: you can't even reach Add to order." |
+| 0:12–0:28 | Type `scripts/run-demo.sh`; Herdr fills with 5 agents | "One command starts my team in Herdr. A coordinator I talk to, a Codex auditor and reviewer, and a Claude Code fixer and report writer. Each has its own instruction file." |
+| 0:28–0:42 | Task file created; `herdr agent prompt auditor` | "The coordinator turns my request into a task file per role and hands them off through Herdr. Nobody copies work by hand." |
+| 0:42–0:55 | findings.md table; fixer editing | "The auditor finds 19 barriers with evidence, including ones scanners can't see. The fixer patches them." |
+| 0:55–1:15 | `VERDICT: REJECT`, then round 2, then APPROVE | "A different AI reviews everything and sends work back: a keyboard focus stop you can't see, and a report that claimed screen-reader testing we never did. Both get fixed and approved." |
+| 1:15–1:38 | Comparison table in the grading tab | "Against one prompt to one AI: both got the scanner to zero. The team fixed a real defect the single prompt missed and caught its own overclaim, but it took several times longer. Its value is verification, not raw fixing." |
+| 1:38–1:50 | client-report.md | "The owner gets a plain-English report: what changed, how we checked it, and what still needs a human. No compliance claims." |
 
 ## Phrases to avoid on camera
-"compliant", "ADA compliant", "fully accessible", "certified", "the team is better" (without the numbers).
+"compliant", "ADA compliant", "fully accessible", "certified", and "the team is better" without the numbers.

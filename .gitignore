@@ -5,3 +5,4 @@ studio/output/*
 studio/tasks/*
 !studio/tasks/.gitkeep
 .DS_Store
+runs/

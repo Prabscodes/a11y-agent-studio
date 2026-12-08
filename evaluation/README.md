@@ -6,7 +6,8 @@
   3. the 10 normal-use tests from `studio/tools/smoke.js` (regressions).
 - Validity check: the original site scores **0/11** and 73 axe violations. `reference-fix/` (my hand-written fix) scores **11/11**, 0 axe, 10/10 smoke.
 - Known gap: K5 (focus visible) only tabs through the first few stops of `index.html` and `order.html`, so it misses the invisible map-iframe focus stop that the team's reviewer caught in round 1. I left the grader unchanged after the runs so the scores stay pre-registered, and I report that defect separately.
-- `baseline-prompt.md`: how to run the single-prompt comparison.
+- `compare.js`: grades the team and baseline sites and prints the comparison table (run automatically by `scripts/watch-and-grade.sh`).
+- `baseline-prompt.md`: the single-prompt comparison (automated by `scripts/baseline.sh`).
 - `rehearsal-2026-12-08/`: full dress-rehearsal outputs (task files, findings, both review rounds, fix notes, client report, final sites, grade JSON for every condition). In this rehearsal all agents were Claude models (Opus stood in for Codex as reviewer); see `docs/WRITEUP.md`.
 
 | Condition | axe WCAG | axe BP | Manual (11) | Smoke (10) |

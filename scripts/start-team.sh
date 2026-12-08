@@ -1,52 +1,34 @@
 #!/usr/bin/env bash
-# Starts the four worker agents in their own Herdr panes, next to the pane you run this from.
-# Run it from INSIDE a Herdr pane, in the studio/ folder:   cd studio && ../scripts/start-team.sh
-# Then start the coordinator in this same pane:              claude
-# Layout: this pane = coordinator (left). Right half = 2x2 grid: auditor, reviewer (Codex) / fixer, reporter (Claude Code).
+# Start the four worker agents in their own Herdr panes, beside the pane you run this from.
+# Run from INSIDE a Herdr pane. Usually you run scripts/run-demo.sh instead, which calls this.
+# Layout: this pane = coordinator (left); right half = 2x2 grid of auditor, reviewer / fixer, reporter.
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
 
-if [ "${HERDR_ENV:-}" != "1" ]; then echo "Not inside a Herdr pane. Open Herdr (run: herdr), cd into studio/, and run this again."; exit 1; fi
-[ -f roles/coordinator.md ] || { echo "Run this from the studio/ folder."; exit 1; }
-command -v claude >/dev/null || { echo "Claude Code (claude) not found on PATH."; exit 1; }
-command -v codex  >/dev/null || { echo "Codex (codex) not found on PATH."; exit 1; }
+[ "${HERDR_ENV:-}" = "1" ] || { echo "Not inside a Herdr pane. Run 'herdr', then run this again inside it."; exit 1; }
+for t in "$AUDITOR_TOOL" "$FIXER_TOOL" "$REVIEWER_TOOL" "$REPORTER_TOOL"; do
+  command -v "$t" >/dev/null || { echo "'$t' is not installed or not on PATH."; exit 1; }
+done
 
-# Native agent flags. Change these if your setup needs different permission modes.
-CLAUDE_ARGS=(--permission-mode acceptEdits)
-CODEX_ARGS=(--full-auto)
-
-json() { node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);console.log(eval("o."+process.argv[1]))})' "$1"; }
-# Split a given pane. Herdr's flag for the target pane has changed between versions, so try the known forms.
-split() {
-  local out
-  out=$(herdr pane split --pane "$1" --direction "$2" --cwd "$PWD" --no-focus 2>/dev/null) ||
-  out=$(herdr pane split "$1" --direction "$2" --cwd "$PWD" --no-focus 2>/dev/null) ||
-  { echo "Could not split pane $1. Run 'herdr pane' to see this version's split syntax and adjust split() in this script." >&2; exit 1; }
-  echo "$out" | json 'result.pane.pane_id'
-}
+# herdr pane split <target-pane> --direction D --cwd PATH --no-focus   (prints JSON; new id at result.pane.pane_id)
+split() { herdr pane split "$1" --direction "$2" --cwd "$STUDIO" --no-focus | json_get result.pane.pane_id; }
 
 ME="$HERDR_PANE_ID"
-P_AUD=$(split "$ME" right)      # top-left of the right half
-P_FIX=$(split "$P_AUD" down)    # bottom-left
-P_REV=$(split "$P_AUD" right)   # top-right
-P_REP=$(split "$P_FIX" right)   # bottom-right
-echo "Panes: auditor=$P_AUD fixer=$P_FIX reviewer=$P_REV reporter=$P_REP"
+P_AUD=$(split "$ME" right)
+P_FIX=$(split "$P_AUD" down)
+P_REV=$(split "$P_AUD" right)
+P_REP=$(split "$P_FIX" right)
+echo "Panes: coordinator=$ME auditor=$P_AUD reviewer=$P_REV fixer=$P_FIX reporter=$P_REP"
 
-start() { # name kind pane args...
-  local name=$1 kind=$2 pane=$3; shift 3
-  echo "Starting $name ($kind) in $pane ..."
-  if ! herdr agent start "$name" --kind "$kind" --pane "$pane" -- "$@"; then
-    echo "  '$name' did not report ready. Check its pane (it may be asking to trust the folder or to sign in), answer it, then continue."
-  fi
+start() { # role pane
+  local role=$1 pane=$2 tool kind; tool=$(tool_for_role "$role"); kind=$(herdr_kind "$tool")
+  mapfile -t args < <(interactive_args "$tool")
+  echo "Starting $role ($tool) in $pane: herdr agent start $role --kind $kind --pane $pane -- ${args[*]}"
+  herdr agent start "$role" --kind "$kind" --pane "$pane" -- "${args[@]}" >/dev/null ||
+    echo "  $role did not report ready. Look at its pane: it may want you to trust the folder or sign in. Answer it there."
 }
-start auditor  codex  "$P_AUD" "${CODEX_ARGS[@]}"
-start reviewer codex  "$P_REV" "${CODEX_ARGS[@]}"
-start fixer    claude "$P_FIX" "${CLAUDE_ARGS[@]}"
-start reporter claude "$P_REP" "${CLAUDE_ARGS[@]}"
-
-herdr agent list || true
-cat <<'MSG'
-
-Team is up. Now start the coordinator in THIS pane:
-    claude
-and give it the kickoff prompt from docs/DEMO-SCRIPT.md (step 3).
-MSG
+start auditor  "$P_AUD"
+start reviewer "$P_REV"
+start fixer    "$P_FIX"
+start reporter "$P_REP"
+herdr agent list >/dev/null && echo "Team started."

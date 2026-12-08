@@ -19,7 +19,7 @@ studio/                  ← the agents' workspace (start Herdr here)
   client-site/           the client's original site (3 pages, planted WCAG problems)
   work/site/             the team's working copy
   tools/                 audit.js (axe-core), smoke.js (site still works), keyboard-walk.js
-scripts/start-team.sh    starts the 4 worker agents in Herdr panes
+scripts/                 run-demo.sh (one command), dispatch.sh (handoffs), start-team.sh, baseline.sh, watch-and-grade.sh, preflight.sh, config.sh
 evaluation/              hidden grader, baseline prompt, reference fix, rehearsal results (agents never see this)
 docs/                    write-up and demo script
 ```
@@ -28,10 +28,11 @@ docs/                    write-up and demo script
 
 ```bash
 npm install && npx playwright install chromium
-cd studio && herdr          # then, inside Herdr:
-../scripts/start-team.sh    # starts auditor, reviewer (Codex) and fixer, reporter (Claude Code)
-claude                      # coordinator; give it the kickoff prompt from docs/DEMO-SCRIPT.md
+scripts/preflight.sh        # checks node, browser, herdr, claude, codex
+herdr                       # then, inside the Herdr pane, from the repo root:
+scripts/run-demo.sh         # starts the whole team, the baseline and the grader with one command
 ```
+Reviewer fallback: `REVIEWER_TOOL=opencode scripts/run-demo.sh` (OpenCode + GLM; model id in `scripts/config.sh`). Dry run without Herdr: `DEMO_HEADLESS=1 scripts/run-demo.sh`.
 
 ## Rehearsal result (one run per condition, Claude models only)
 
@@ -40,6 +41,6 @@ claude                      # coordinator; give it the kickoff prompt from docs/
 | Original site | 73 | 0 | 10 | n/a |
 | Single prompt (Sonnet) | 0 | 10 | 10 | n/a |
 | Single prompt (Opus) | 0 | 11 | 10 | n/a |
-| Agent team | 0 | 11 | 10 | 2 (round 1 rejected for a real, unplanted defect) |
+| Agent team | 0 | 11 | 10 | code: REJECT → APPROVE; report: REJECT → APPROVE (both real, unplanted) |
 
-The team's advantage was verification. It caught an invisible keyboard focus stop that every single-prompt run left in place. The cost was about 2.5–4× the time and 5–6× the tokens. A clean axe scan is not proof of WCAG conformance.
+The team's advantage was verification. It caught an invisible keyboard focus stop that every single-prompt run left in place. Its report gate also caught an untested screen-reader claim. The cost was about 3–5× the time and 7–8× the tokens. A clean axe scan is not proof of WCAG conformance.

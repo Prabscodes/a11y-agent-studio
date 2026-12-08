@@ -22,14 +22,21 @@ CS4680 Prompt Engineering, Assignment 5 ("Your One-Person Company")
 | Coordinator (PM) | Claude Code | `studio/roles/coordinator.md` | The only agent the boss talks to. Writes one task file per role, starts each agent through the Herdr CLI, enforces the review loop (maximum 3 rounds), reports back | `studio/tasks/*.md`, summary to the boss |
 | Auditor | Codex | `studio/roles/auditor.md` | Automated, keyboard and manual WCAG passes. Every finding needs evidence | `output/findings.md` |
 | Fixer | Claude Code | `studio/roles/fixer.md` | Smallest change that removes each root cause, without breaking the "do not break" hooks; self-checks before handing off | edits to `work/site/`, `output/fix-notes-round-N.md` |
-| Reviewer (QA) | Codex | `studio/roles/reviewer.md` | Adversarial verification of every finding, hunts for fake fixes, verdict on line 1 | `output/review-round-N.md` (`VERDICT: APPROVE/REJECT`) |
+| Reviewer (QA) | Codex (fallback: OpenCode + GLM) | `studio/roles/reviewer.md` | Two gates: (1) adversarial verification of every fix, hunting for fake fixes; (2) fact-check of the client report (numbers, claims, coverage, length). Verdict on line 1 | `output/review-round-N.md`, `output/report-review-round-M.md` (`VERDICT: APPROVE/REJECT`) |
 | Reporter | Claude Code | `studio/roles/reporter.md` | Plain-English report for a non-technical owner. Every number traced to a file; no compliance claims | `output/client-report.md` |
 
 Each instruction file has the four required parts: **job, inputs, outputs, quality bar**.
 
 **Two AI tools, on purpose:** the fixer is Claude Code and the reviewer is Codex. A model reviewing its own work tends to agree with itself, so cross-model review is a deliberate design choice, not only a way to meet the requirement.
 
-**Herdr:** `scripts/start-team.sh` (run inside a Herdr pane) splits the window into a coordinator pane plus a 2×2 grid. It starts each worker as a named Herdr agent (`herdr agent start auditor --kind codex …`). The coordinator then hands off work with `herdr agent prompt <name> "Read roles/<role>.md, then do tasks/<file>" --wait` and checks the task file's `Status:` line before moving on. I checked the commands against Herdr's own agent skill file (v0.9.x). I could not run Herdr itself here; see Limitations.
+**Herdr:** `scripts/run-demo.sh` is the one command. Run inside a Herdr pane, it:
+- splits the window into a coordinator pane plus a 2×2 grid of workers, each started as a named Herdr agent (`herdr agent start auditor --kind codex --pane … -- --sandbox workspace-write …`);
+- opens a second tab where the single-prompt baseline runs in parallel and the hidden grader waits;
+- turns the first pane into the coordinator, with the boss's request already sent.
+
+The coordinator hands off every task with `../scripts/dispatch.sh <role> <task-file>`, which calls `herdr agent prompt <role> "You are the <role>. Read roles/<role>.md, then do <task-file>…" --wait`. The script then waits until the task file says `Status: DONE`. If the agent is stuck on an approval prompt, it reports that back (exit code 2) so the coordinator can ask the boss to answer it. When the report review approves, the grader prints the team-vs-baseline table automatically.
+
+The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs; see Limitations.
 
 ## 3. Task handoff workflow
 
@@ -40,6 +47,8 @@ Boss ──request──▶ Coordinator
                     │ writes tasks/03-review-round-1.md ──▶ Reviewer ──▶ review-round-1.md
                     │        └─ VERDICT: REJECT ──▶ tasks/02-fix-round-2.md ──▶ Fixer ──▶ … ──▶ review-round-2.md
                     │        └─ VERDICT: APPROVE ──▶ tasks/04-report.md ──▶ Reporter ──▶ client-report.md
+                    │ writes tasks/05-report-review-round-1.md ──▶ Reviewer ──▶ report-review-round-1.md
+                    │        └─ REJECT ──▶ tasks/04-report-round-2.md ──▶ Reporter ──▶ … ──▶ APPROVE
                     └──summary──▶ Boss
 ```
 
@@ -49,7 +58,9 @@ Boss ──request──▶ Coordinator
 
 ## 4. Review loop: what actually happened in the dress rehearsal
 
-The send-back was **not staged**. The reviewer found a real defect that the fixer had missed:
+Neither send-back was **staged**. There are two review gates, and both sent work back in the rehearsal.
+
+**Gate 1: code review.** The reviewer found a real defect that the fixer had missed:
 
 | Round | Fixer | Reviewer verdict |
 |---|---|---|
@@ -58,7 +69,15 @@ The send-back was **not staged**. The reviewer found a real defect that the fixe
 
 Files: `evaluation/rehearsal-2026-12-08/team/output/review-round-1.md` and `review-round-2.md`.
 
-This is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invisible stop. Every single-prompt run left the same defect in place, and so did my own reference fix (checked with `keyboard-walk.js`). My pre-written grader also missed it, because it only tabs through the first few stops of each page. So the reviewer found something that neither the baselines nor my grader caught.
+**Gate 2: report review.** The reviewer fact-checked the client report before it could go to the owner. It traced every number to a source file, and all matched. It rejected the draft with 4 items:
+- **P2:** the report stated screen-reader announcements as fact, but no screen reader was ever used. This is exactly the kind of overclaim the studio's honesty rule forbids.
+- **P3:** it left out an open issue that the code review had noted.
+- **P1:** it was over the length limit (791 words).
+- **P4:** it called the keyboard focus ring a "cursor outline".
+
+The reporter revised it to 697 words, writing "built for screen readers, not yet tested with one", and the second report review approved it. Files: `report-review-round-1.md`, `report-review-round-2.md`, and `client-report-v1-before-review.md`.
+
+On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invisible stop. Every single-prompt run left the same defect in place, and so did my own reference fix (checked with `keyboard-walk.js`). My pre-written grader also missed it, because it only tabs through the first few stops of each page. So the reviewer found something that neither the baselines nor my grader caught.
 
 ## 5. Demonstration of value: team vs. a single prompt
 
@@ -73,17 +92,19 @@ This is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invisible stop. 
 | Hidden manual checks passed (11) | 0 | **10** | 11 | 11 |
 | Normal-use tests still passing (10) | 10 | 10 | 10 | 10 |
 | Invisible focus stop on the map (found by the reviewer, not in the grader) | yes | **yes** | **yes** | fixed |
-| Written audit trail (findings, fix notes, independent review) | n/a | one report | one report | 6 files |
-| Agent time | n/a | ~2.7 min | ~4.2 min | ~10.6 min (6 agent runs) |
-| Tokens used | n/a | ~71k | ~83k | ~429k |
+| Client report fact-checked by a second agent | n/a | no | no | yes (an untested screen-reader claim was caught and removed) |
+| Written audit trail (findings, fix notes, independent reviews) | n/a | one report | one report | 9 files |
+| Agent time | n/a | ~2.7 min | ~4.2 min | ~13 min (9 agent runs) |
+| Tokens used | n/a | ~71k | ~83k | ~606k |
 
 **What the team did better**
+- Its report gate caught the team's own overclaim (screen-reader behaviour stated as tested), which a single self-graded report would have shipped. Both single-prompt reports were careful in this run, so this is a process safeguard, not a measured difference.
 - It fixed one real WCAG failure that both single-prompt runs left in place, and it fixed it *because* the reviewer sent the work back.
 - The Sonnet single prompt shipped a broken "Pause slideshow" button. It also auto-paused the carousel whenever anything inside it got focus. Clicking Pause focuses the button, which pauses the slideshow, and then the click toggles it back to playing. So the button never works for mouse users. Its own self-check did not catch this. The team's fixer, on the same model, shipped a working pause button. With one run each, I can't say whether that difference came from the team process or from chance.
 - Accountability: every claim in the client report traces to a findings ID, a fix note and a reviewer's verdict with the command that verified it. A single prompt gives one self-graded report.
 
 **What the team did worse**
-- It took about 2.5–4× the agent time and 5–6× the tokens.
+- It took about 3–5× the agent time and 7–8× the tokens.
 - On the automated scan and 10 of the 11 hidden manual checks, a single prompt to a strong current model scored the same as the team. The Opus single prompt matched the team on every pre-written check. For a three-page site with textbook problems, one good prompt gets most of the way there.
 - More moving parts means more ways to fail. Herdr handoffs, permission prompts and two sign-ins all have to work during the demo.
 
@@ -108,6 +129,7 @@ This is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invisible stop. 
 | Explicit decision rule for the verdict, to reduce arbitrary rejections | `reviewer.md` "Verdict rule" |
 | Constraints and guardrails: do-not-break hooks, no new libraries, no hiding issues with `aria-hidden`, banned claim words | `CLIENT-BRIEF.md`, `fixer.md`, `reporter.md` |
 | Self-verification before handoff | `fixer.md` "Self-check" |
+| Fact-checking generated prose against source files (claim tracing) | `reviewer.md` "Second job: report review" |
 | Stop conditions: maximum 3 review rounds, then escalate to the boss | `coordinator.md` step 7 |
 | Audience-adapted writing for a non-technical reader | `reporter.md` |
 | Cross-model review (Claude fixes, Codex reviews) | team design |
@@ -115,7 +137,7 @@ This is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invisible stop. 
 ## 7. Limitations (what this does not show)
 
 - **Not a compliance certification.** axe-core finds only part of real accessibility problems. Nothing here was tested with real screen-reader users. The client report says so.
-- **Herdr was not run in my build environment** (no access). The launch script uses commands from Herdr's documented agent skill, and the split command has a fallback because the flag name has changed between versions. The live Herdr run happens on my own machine for the video.
+- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI. The first real Herdr run happens on my own machine.
 - Small sample: one site, one run per condition.
 
 ## 8. Business notes and a future add-on
