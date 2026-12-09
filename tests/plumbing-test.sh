@@ -50,6 +50,13 @@ export STUB_STATE=$(mktemp -d)
 REVIEWER_TOOL=opencode HERDR_ENV=1 HERDR_PANE_ID=p-0 HERDR_WORKSPACE_ID=w-1 scripts/start-team.sh > "$STUB_STATE/run.log" 2>&1
 ok "reviewer starts as an opencode agent with the model flag" 'grep -q "agent start reviewer --kind opencode .* -- --model" $STUB_STATE/herdr-calls.log'
 
+echo "== 5b. a run with the fallback reviewer is saved with the tools it really used =="
+export STUB_STATE=$(mktemp -d)
+REVIEWER_TOOL=opencode DEMO_HEADLESS=1 scripts/run-demo.sh > "$STUB_STATE/run.log" 2>&1
+scripts/save-run.sh plumbing-test > "$STUB_STATE/save.log" 2>&1     # saved later, without the override
+ok "RUN-INFO.md records reviewer=opencode" 'grep -q "reviewer=opencode" evaluation/live-run-plumbing-test/RUN-INFO.md'
+rm -rf evaluation/live-run-plumbing-test
+
 echo "== 6. reset =="
 scripts/reset.sh >/dev/null; ok "reset leaves no run files behind" '[ ! -e runs ] && [ ! -e studio/work/site ] && [ -z "$(ls studio/tasks/*.md studio/output/* 2>/dev/null)" ]'
 echo; echo "Plumbing test: $pass passed, $fail failed."; [ $fail -eq 0 ]

@@ -36,7 +36,7 @@ Each instruction file has the four required parts: **job, inputs, outputs, quali
 
 The coordinator hands off every task with `../scripts/dispatch.sh <role> <task-file>`, which calls `herdr agent prompt <role> "You are the <role>. Read roles/<role>.md, then do <task-file>…" --wait`. The script then waits until the task file says `Status: DONE`. If the agent is stuck on an approval prompt, it reports that back (exit code 2) so the coordinator can ask the boss to answer it. When the report review approves, the grader prints the team-vs-baseline table automatically.
 
-The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs (`tests/plumbing-test.sh`, 22 checks); see Limitations.
+The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs (`tests/plumbing-test.sh`, 23 checks); see Limitations.
 
 ## 3. Task handoff workflow
 

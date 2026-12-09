@@ -19,9 +19,9 @@ v() { command -v "$1" >/dev/null 2>&1 && "$1" --version 2>/dev/null | head -1 ||
 {
   echo "# Live run saved $(date '+%Y-%m-%d %H:%M %Z')"
   echo
-  echo "- Ran inside Herdr: $([ "${HERDR_ENV:-}" = "1" ] && echo yes || echo "no (headless, or saved from a shell outside Herdr)")"
-  echo "- Seats: auditor=$AUDITOR_TOOL, fixer=$FIXER_TOOL, reviewer=$REVIEWER_TOOL, reporter=$REPORTER_TOOL, coordinator=$COORDINATOR_TOOL, baseline=$BASELINE_TOOL"
-  echo "- Codex sandbox setting: $CODEX_SANDBOX"
+  # Settings as recorded by run-demo.sh when the run started (not the current shell's defaults).
+  if [ -f "$RUNS/run-config.md" ]; then cat "$RUNS/run-config.md"
+  else echo "- Settings: not recorded (this run was not started with scripts/run-demo.sh)"; fi
   echo "- Versions: herdr: $(v herdr) | claude: $(v claude) | codex: $(v codex) | opencode: $(v opencode)"
   echo "- Code review verdicts: $(for f in "$D"/team/output/review-round-*.md; do [ -f "$f" ] && head -1 "$f" | sed 's/VERDICT: //'; done | paste -sd'>' - | sed 's/>/ → /g')"
   echo "- Report review verdicts: $(for f in "$D"/team/output/report-review-round-*.md; do [ -f "$f" ] && head -1 "$f" | sed 's/VERDICT: //'; done | paste -sd'>' - | sed 's/>/ → /g')"
