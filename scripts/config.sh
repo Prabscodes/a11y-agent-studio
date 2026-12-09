@@ -14,6 +14,10 @@ OPENCODE_MODEL="${OPENCODE_MODEL:-zai-coding-plan/glm-5.4}"
 # (only on a machine/folder you trust) and mention it in the write-up.
 CODEX_SANDBOX="${CODEX_SANDBOX:-workspace-write}"
 
+# Codex model for the Codex seats. Empty = whatever ~/.codex/config.toml says. Set it if that file names a model
+# your account cannot use (list yours with: codex debug models), e.g. CODEX_MODEL=gpt-6-sol
+CODEX_MODEL="${CODEX_MODEL:-}"
+
 # Per-handoff time limit (ms) for an agent to finish its task.
 TASK_TIMEOUT_MS="${TASK_TIMEOUT_MS:-1800000}"
 
@@ -39,7 +43,8 @@ herdr_kind() { case "$1" in claude) echo claude ;; codex) echo codex ;; opencode
 interactive_args() {
   case "$1" in
     claude)   printf '%s\n' --permission-mode acceptEdits ;;
-    codex)    printf '%s\n' --sandbox "$CODEX_SANDBOX" --ask-for-approval on-request ;;
+    codex)    printf '%s\n' --sandbox "$CODEX_SANDBOX" --ask-for-approval on-request
+              [ -n "$CODEX_MODEL" ] && printf '%s\n' --model "$CODEX_MODEL" ;;
     opencode) printf '%s\n' --model "$OPENCODE_MODEL" ;;
   esac
 }
@@ -49,7 +54,8 @@ run_headless() {
   local tool=$1 prompt=$2
   case "$tool" in
     claude)   claude -p "$prompt" --permission-mode acceptEdits --allowedTools "Bash(node:*)" "Bash(A11Y_FILE_MODE=1 node:*)" "Bash(diff:*)" "Bash(cp:*)" "Bash(ls:*)" "Bash(mkdir:*)" "Bash(../scripts/dispatch.sh:*)" "Read" "Edit" "Write" ;;
-    codex)    codex exec --sandbox "$CODEX_SANDBOX" "$prompt" ;;
+    codex)    if [ -n "$CODEX_MODEL" ]; then codex exec --sandbox "$CODEX_SANDBOX" --model "$CODEX_MODEL" "$prompt"
+              else codex exec --sandbox "$CODEX_SANDBOX" "$prompt"; fi ;;
     opencode) opencode run --model "$OPENCODE_MODEL" "$prompt" ;;
     *) echo "unknown tool $tool" >&2; return 1 ;;
   esac

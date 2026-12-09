@@ -16,7 +16,8 @@ tests/plumbing-test.sh        # optional: 2-minute wiring test with stand-in pro
 You need Herdr, Claude Code (signed in) and Codex CLI (signed in). These are optional but help Herdr show agent status: `herdr integration install claude` and `herdr integration install codex`.
 
 `preflight.sh --ai` answers the main open question: can Codex sign in, run commands and launch the test browser inside its sandbox? If the Codex line fails:
-1. Run `CODEX_SANDBOX=danger-full-access scripts/preflight.sh --ai`. Only do this in this demo folder on your own machine.
+1. If the error is `model_not_found`, your `~/.codex/config.toml` names a model your account cannot use. List yours with `codex debug models` and set `CODEX_MODEL=<one of them>` for the preflight and the demo.
+1. Run `CODEX_SANDBOX=danger-full-access scripts/preflight.sh --ai`. Only do this in this demo folder on your own machine. On Linux this is usually needed: the test browser cannot start inside Codex's default sandbox.
 2. If that works, run the demo with the same variable set, and mention it in the write-up.
 3. If Codex won't cooperate at all, switch the reviewer to OpenCode: `REVIEWER_TOOL=opencode`. Check the model id with `opencode models` and set `OPENCODE_MODEL` if it differs from `zai-coding-plan/glm-5.4`. You still have two AI tools, because the auditor stays on Codex. If Codex fails completely, also set `AUDITOR_TOOL=opencode`.
 

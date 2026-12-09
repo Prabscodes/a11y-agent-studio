@@ -15,7 +15,7 @@ mkdir -p "$RUNS" && date +%s > "$RUNS/team-start"
 {
   echo "- Ran inside Herdr: $([ "${HERDR_ENV:-}" = "1" ] && [ "${DEMO_HEADLESS:-}" != "1" ] && echo yes || echo "no (headless)")"
   echo "- Seats: auditor=$AUDITOR_TOOL, fixer=$FIXER_TOOL, reviewer=$REVIEWER_TOOL, reporter=$REPORTER_TOOL, coordinator=$COORDINATOR_TOOL, baseline=$BASELINE_TOOL"
-  echo "- Codex sandbox setting: $CODEX_SANDBOX"
+  echo "- Codex sandbox setting: $CODEX_SANDBOX; Codex model: ${CODEX_MODEL:-default from ~/.codex/config.toml}"
   case " $AUDITOR_TOOL $FIXER_TOOL $REVIEWER_TOOL $REPORTER_TOOL " in *" opencode "*) echo "- OpenCode model: $OPENCODE_MODEL" ;; esac
 } > "$RUNS/run-config.md"
 
