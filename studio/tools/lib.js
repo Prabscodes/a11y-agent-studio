@@ -4,6 +4,9 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
+// An agent may pipe a tool into `head` or `grep -q`; a closed pipe should end the tool quietly, not with a stack trace.
+process.stdout.on('error', (e) => { if (e.code === 'EPIPE') process.exit(0); else throw e; });
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json' };
 
 // Set A11Y_FILE_MODE=1 to load pages from file:// instead of a local web server

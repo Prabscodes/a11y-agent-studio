@@ -10,7 +10,7 @@ Turn the boss's request into one task file per role, hand each task to the right
 |---|---|---|---|
 | `auditor` | Codex | `roles/auditor.md` | `output/findings.md` |
 | `fixer` | Claude Code | `roles/fixer.md` | edits in `work/site/`, `output/fix-notes-round-N.md` |
-| `reviewer` | Codex (fallback: OpenCode + GLM) | `roles/reviewer.md` | `output/review-round-N.md` with `VERDICT: APPROVE` or `VERDICT: REJECT` |
+| `reviewer` | Codex (fallback: OpenCode + GLM) | `roles/reviewer.md` | `output/review-round-N.md` and `output/report-review-round-M.md`, each with `VERDICT: APPROVE` or `VERDICT: REJECT` on line 1 |
 | `reporter` | Claude Code | `roles/reporter.md` | `output/client-report.md` |
 
 Inside Herdr, check they are running with `herdr agent list`. If one is missing, tell the boss which one and stop.
@@ -18,6 +18,11 @@ Inside Herdr, check they are running with `herdr agent list`. If one is missing,
 ## Inputs
 - The boss's request (in this chat) and `CLIENT-BRIEF.md`.
 - Task templates in `templates/`.
+
+## Outputs
+- One task file per role per round in `tasks/` (`01-audit.md`, `02-fix-round-N.md`, `03-review-round-N.md`, `04-report.md` or `04-report-round-M.md`, `05-report-review-round-M.md`), each filled from a template.
+- `output/axe-before.json` and `output/axe-after.json` (scanner counts before and after).
+- One-line progress notes to the boss when work is sent back, and the final summary to the boss (step 10).
 
 ## Workflow
 1. **Plan.** Restate the request in 2–3 lines and list the tasks you will create. Then go ahead; do not wait for approval unless the request is unclear.

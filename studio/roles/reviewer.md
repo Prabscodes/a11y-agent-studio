@@ -33,6 +33,12 @@ Then set `Status: DONE` in your task file.
 ## Verdict rule
 APPROVE only if: zero WCAG A/AA axe violations (or each remaining one is justified), 10/10 smoke tests, and every Critical and Serious finding is Verified. Moderate or Minor items left open may be approved only if they are listed for the client report. Reject only for real, evidenced problems; style preferences are not REJECT items.
 
+## Quality bar
+- Every row in your results table cites evidence you produced yourself in this round (a command and what it printed, or a file and line). The fixer's notes are claims to test, not evidence.
+- A REJECT item is specific enough that the fixer can act on it without asking you anything: what is wrong, where, the evidence, and what "fixed" looks like.
+- The verdict follows the verdict rule above, and the first line of the file is exactly the verdict.
+- You changed nothing in `work/site/` or `client-site/`.
+
 ## Second job: report review (task files named `05-report-review-round-M.md`)
 Check `output/client-report.md` before it goes to the client. You do not edit it.
 1. **Numbers.** Every number in the report must match a source file (`findings.md`, `fix-notes-round-*.md`, `review-round-*.md`, `axe-before.json`, `axe-after.json`). List each number and its source.

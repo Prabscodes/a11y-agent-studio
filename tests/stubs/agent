@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Stand-in for an AI CLI (installed as `claude`, `codex` and `opencode` by tests/plumbing-test.sh).
+# It contains NO AI. It plays each role with fixed, scripted behaviour so the plumbing can be tested:
+# task files, dispatch, Status: DONE, both review loops, the baseline and the grader hand-off.
+# The reviewer stand-in does run the real keyboard-walk tool, so its first REJECT is a real measurement.
+set -uo pipefail
+tool=$(basename "$0"); prompt=""
+for a in "$@"; do [ ${#a} -gt ${#prompt} ] && prompt=$a; done
+echo "$tool <- ${prompt:0:70}" >> "${STUB_STATE:?}/agent-calls.log"
+done_task() { sed -i.bak 's/^Status:.*/Status: DONE/' "$1" && rm -f "$1.bak"; }
+REF="$STUB_REPO/evaluation/reference-fix"
+
+case "$prompt" in
+"Run exactly this command"*) node tools/smoke.js client-site | tail -1 ;;
+
+"You are the coordinator"*)   # scripted version of roles/coordinator.md
+  fill() { sed -e "s/<N>/$3/g; s/<M>/$3/g; s/Status: TODO/Status: TODO/" "templates/$1" > "$2"; }
+  d() { ../scripts/dispatch.sh "$1" "$2" || { echo "coordinator: dispatch $1 $2 failed ($?)"; exit 1; }; }
+  [ -f work/site/index.html ] || { mkdir -p work/site; cp -R client-site/. work/site/; }
+  node tools/audit.js client-site --json output/axe-before.json --quiet >/dev/null
+  fill task-audit.md tasks/01-audit.md 1; d auditor tasks/01-audit.md
+  n=1; while :; do
+    fill task-fix.md tasks/02-fix-round-$n.md $n; d fixer tasks/02-fix-round-$n.md
+    fill task-review.md tasks/03-review-round-$n.md $n; d reviewer tasks/03-review-round-$n.md
+    head -1 output/review-round-$n.md | grep -q APPROVE && break
+    echo "coordinator: reviewer sent round $n back"; [ $n -ge 3 ] && { echo "coordinator: still failing after 3 rounds"; exit 1; }; n=$((n+1))
+  done
+  node tools/audit.js work/site --json output/axe-after.json --quiet >/dev/null
+  m=1; t=tasks/04-report.md; while :; do
+    fill task-report.md $t $m; d reporter $t
+    fill task-report-review.md tasks/05-report-review-round-$m.md $m; d reviewer tasks/05-report-review-round-$m.md
+    head -1 output/report-review-round-$m.md | grep -q APPROVE && break
+    echo "coordinator: report sent back"; [ $m -ge 2 ] && exit 1; m=$((m+1)); t=tasks/04-report-round-$m.md
+  done
+  node tools/smoke.js work/site | tail -1
+  echo "coordinator: done. code review rounds=$n, report review rounds=$m" ;;
+
+"You are the "*)
+  role=$(sed -n 's/^You are the \([a-z]*\)\..*/\1/p' <<<"$prompt")
+  task=$(sed -n 's/.*then do \([^ ]*\.md\)\..*/\1/p' <<<"$prompt")
+  [ -f "roles/$role.md" ] && [ -f "$task" ] || { echo "stand-in: bad prompt: $prompt"; exit 1; }
+  n=$(sed -n 's/.*round-\([0-9]*\)\.md/\1/p' <<<"$task"); n=${n:-1}
+  case "$role:$task" in
+  auditor:*) node tools/audit.js client-site --json output/axe-audit.json --quiet >/dev/null
+    printf '# Findings (stand-in)\n\n### A-01 "Add to order" cannot be reached by keyboard\n- Evidence: keyboard-walk\n' > output/findings.md ;;
+  fixer:*) if [ "$n" = 1 ]; then cp -R "$REF/." work/site/   # the reference fix still has the invisible map focus stop
+    else sed -i.bak 's/<iframe /<iframe tabindex="-1" /' work/site/index.html && rm -f work/site/index.html.bak; fi
+    echo "# Fix notes round $n (stand-in)" > "output/fix-notes-round-$n.md" ;;
+  reviewer:tasks/03-*) walk=$(node tools/keyboard-walk.js work/site index.html)
+    if grep -q "focus-indicator=NO" <<<"$walk"; then
+      printf 'VERDICT: REJECT\n\n**R1.** Invisible focus stop (keyboard-walk shows focus-indicator=NO on index.html).\n' > "output/review-round-$n.md"
+    else printf 'VERDICT: APPROVE\n' > "output/review-round-$n.md"; fi ;;
+  reporter:*) if [ "$n" = 1 ]; then echo "Buttons are announced by screen readers. (stand-in report with a planted overclaim)" > output/client-report.md
+    else echo "Buttons are built for screen readers, not yet tested with one. (stand-in report)" > output/client-report.md; fi ;;
+  reviewer:tasks/05-*) if grep -q "are announced by screen readers" output/client-report.md; then
+      printf 'VERDICT: REJECT\n\n- **P1.** Untested screen-reader claim.\n' > "output/report-review-round-$n.md"
+    else printf 'VERDICT: APPROVE\n' > "output/report-review-round-$n.md"; fi ;;
+  *) echo "stand-in: no script for $role:$task"; exit 1 ;;
+  esac
+  done_task "$task" ;;
+
+*"single prompt"*|*"output/report.md"*)   # the single-prompt baseline: one pass, no review, so the focus stop stays
+  mkdir -p work/site output; cp -R client-site/. work/site/; cp -R "$REF/." work/site/
+  echo "We fixed the barriers we found. Automated tools do not catch everything. (stand-in report)" > output/report.md ;;
+*) echo "stand-in: unrecognised prompt: $prompt"; exit 1 ;;
+esac

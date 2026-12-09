@@ -10,6 +10,7 @@ npm install
 npx playwright install chromium
 scripts/preflight.sh          # free checks: node, browser, herdr, claude, codex
 scripts/preflight.sh --ai     # optional: one tiny real run per AI tool (a few cents)
+tests/plumbing-test.sh        # optional: 2-minute wiring test with stand-in programs (no AI, no Herdr)
 ```
 
 You need Herdr, Claude Code (signed in) and Codex CLI (signed in). These are optional but help Herdr show agent status: `herdr integration install claude` and `herdr integration install codex`.
@@ -36,6 +37,8 @@ That single command:
 The first time, an agent may ask you to trust the folder or approve a command. Answer it in that agent's pane. If the coordinator says an agent is blocked, answer that agent, then tell the coordinator "done".
 
 When the client report is approved, the grading tab prints the comparison table and saves it to `runs/comparison.md`.
+
+**Save the run as evidence:** when the table has printed, run `scripts/save-run.sh`, then `git add evaluation && git commit -m "Add live Herdr run" && git push`. This copies the task files, deliverables, both final sites and the comparison table into `evaluation/live-run-<date>/`. Do this before resetting, because a reset deletes them.
 
 To reset between runs: `scripts/reset.sh`. To do a dry run without Herdr: `DEMO_HEADLESS=1 scripts/run-demo.sh`.
 

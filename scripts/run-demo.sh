@@ -6,11 +6,18 @@
 # Without Herdr: DEMO_HEADLESS=1 scripts/run-demo.sh   (same pipeline, no panes; good for a dry run)
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
-KICKOFF="You are the coordinator. Read roles/coordinator.md and CLIENT-BRIEF.md. New client: Harbor & Pine Bakery. A customer couldn't place an order with her keyboard and screen reader. Audit their site for accessibility barriers, get them fixed and independently reviewed, and give me the client report. Run the whole workflow through the team."
+KICKOFF="You are the coordinator. Read roles/coordinator.md and CLIENT-BRIEF.md. $BOSS_REQUEST Run the whole workflow through the team."
 
 [ -d "$REPO_ROOT/node_modules/playwright" ] || { echo "Run 'npm install && npx playwright install chromium' first."; exit 1; }
 "$REPO_ROOT/scripts/reset.sh"
 mkdir -p "$RUNS" && date +%s > "$RUNS/team-start"
+# Record the settings this run really used, so save-run.sh does not have to guess them from defaults later.
+{
+  echo "- Ran inside Herdr: $([ "${HERDR_ENV:-}" = "1" ] && [ "${DEMO_HEADLESS:-}" != "1" ] && echo yes || echo "no (headless)")"
+  echo "- Seats: auditor=$AUDITOR_TOOL, fixer=$FIXER_TOOL, reviewer=$REVIEWER_TOOL, reporter=$REPORTER_TOOL, coordinator=$COORDINATOR_TOOL, baseline=$BASELINE_TOOL"
+  echo "- Codex sandbox setting: $CODEX_SANDBOX"
+  case " $AUDITOR_TOOL $FIXER_TOOL $REVIEWER_TOOL $REPORTER_TOOL " in *" opencode "*) echo "- OpenCode model: $OPENCODE_MODEL" ;; esac
+} > "$RUNS/run-config.md"
 
 if [ "${DEMO_HEADLESS:-}" = "1" ] || [ "${HERDR_ENV:-}" != "1" ]; then
   [ "${HERDR_ENV:-}" = "1" ] || echo "(Herdr not detected: running headless. Inside Herdr you get one pane per agent.)"

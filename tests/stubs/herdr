@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Stand-in for the Herdr CLI, used only by tests/plumbing-test.sh. It mimics the subset of commands the demo
+# scripts call (pane split, tab create, pane run, agent start/prompt/get/list/read/wait) and logs every call.
+set -uo pipefail
+S=${STUB_STATE:?STUB_STATE not set}; mkdir -p "$S/agents"
+echo "herdr $*" >> "$S/herdr-calls.log"
+newpane() { local n; n=$(( $(cat "$S/pane-seq" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$S/pane-seq"; echo "p-$n"; }
+case "${1:-} ${2:-}" in
+  "--version "*) echo "herdr 0.9.5 (stand-in)";;
+  "pane split") echo "{\"result\":{\"pane\":{\"pane_id\":\"$(newpane)\"}}}";;
+  "tab create") echo "{\"result\":{\"root_pane\":{\"pane_id\":\"$(newpane)\"}}}";;
+  "pane run") ( cd "$STUB_REPO" && nohup bash -c "$4" > "$S/pane-$3.log" 2>&1 & );;
+  "agent start") name=$3; kind=""; shift 3
+    while [ $# -gt 0 ]; do case "$1" in --kind) kind=$2; shift 2;; --) break;; *) shift;; esac; done
+    echo "$kind" > "$S/agents/$name";;
+  "agent list") echo "{\"result\":{\"agents\":[$(ls "$S/agents" | sed 's/.*/"&"/' | paste -sd, -)]}}";;
+  "agent get") [ -f "$S/agents/$3" ] || exit 1
+    st=idle; [ -f "$S/blocked-$3" ] && st=blocked
+    echo "{\"result\":{\"agent\":{\"name\":\"$3\",\"agent_status\":\"$st\"}}}";;
+  "agent prompt") name=$3; prompt=$4; [ -f "$S/agents/$name" ] || exit 1
+    [ -f "$S/blocked-$name" ] && exit 0          # simulates an agent stuck on an approval prompt
+    ( cd "$STUB_REPO/studio" && "$(cat "$S/agents/$name")" "$prompt" );;
+  "agent wait") exit 0;;
+  "agent read") echo "(stand-in pane text) Allow command? [y/n]";;
+  *) echo "herdr stand-in: unsupported: $*" >&2; exit 64;;
+esac
