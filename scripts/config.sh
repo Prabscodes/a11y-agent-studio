@@ -17,6 +17,9 @@ CODEX_SANDBOX="${CODEX_SANDBOX:-workspace-write}"
 # Per-handoff time limit (ms) for an agent to finish its task.
 TASK_TIMEOUT_MS="${TASK_TIMEOUT_MS:-1800000}"
 
+# The boss's request. The coordinator and the single-prompt baseline both get this exact sentence.
+BOSS_REQUEST="New client: Harbor & Pine Bakery. A customer couldn't place an order with her keyboard and screen reader. Audit their site for accessibility barriers, fix them, and give me a plain-English report for the owner."
+
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 STUDIO="$REPO_ROOT/studio"
 RUNS="$REPO_ROOT/runs"

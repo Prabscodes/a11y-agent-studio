@@ -8,7 +8,7 @@ CS4680 Prompt Engineering, Assignment 5 ("Your One-Person Company")
 
 **Why this is a real need:**
 - Accessibility barriers stop real customers. In our sample client, a keyboard or screen-reader user cannot reach the "Add to order" buttons, so they cannot buy anything.
-- There are thousands of US website accessibility lawsuits a year. Seyfarth Shaw counted 3,117 federal website suits in 2025, and Shopify stores were 45.9% of website suits in January–September 2026 (EcomBack). Cheap "overlay" widgets do not fix the underlying code; the FTC fined one overlay vendor. Sources and caveats are in the project's research file `Accessibility audit agency evidence.md`.
+- There are thousands of US website accessibility lawsuits a year. Seyfarth Shaw counted 3,117 federal website suits in 2025 ([Seyfarth, March 2026](https://www.adatitleiii.com/2026/03/federal-court-website-accessibility-lawsuit-filings-bounce-back-in-2025/)), and Shopify stores were 45.9% of the website suits one vendor tracked in January–September 2026 ([EcomBack Q3 2026](https://www.ecomback.com/ada-website-lawsuits-recap-report/q3-2026)). Cheap "overlay" widgets do not fix the underlying code: in 2025 the FTC ordered one overlay vendor to pay $1 million over claims that its automated tool made sites compliant ([FTC](https://ftc.gov/news-events/news/press-releases/2025/04/ftc-approves-final-order-requiring-accessibe-pay-1-million)). Caveat: both lawsuit counts come from firms with a commercial interest in the topic (a defense law firm and a remediation vendor).
 - The work suits a team. Auditing, fixing and verifying are separate skills, and the professional norm is that the person who fixed something should not be the only one who checks it.
 
 **Client for this demo:** *Harbor & Pine Bakery*, a fictional three-page bakery site (home, menu, order-ahead form) in `studio/client-site/`. I planted realistic problems:
@@ -36,7 +36,7 @@ Each instruction file has the four required parts: **job, inputs, outputs, quali
 
 The coordinator hands off every task with `../scripts/dispatch.sh <role> <task-file>`, which calls `herdr agent prompt <role> "You are the <role>. Read roles/<role>.md, then do <task-file>…" --wait`. The script then waits until the task file says `Status: DONE`. If the agent is stuck on an approval prompt, it reports that back (exit code 2) so the coordinator can ask the boss to answer it. When the report review approves, the grader prints the team-vs-baseline table automatically.
 
-The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs; see Limitations.
+The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs (`tests/plumbing-test.sh`, 22 checks); see Limitations.
 
 ## 3. Task handoff workflow
 
@@ -81,9 +81,9 @@ On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invis
 
 ## 5. Demonstration of value: team vs. a single prompt
 
-**Baseline:** the same request in one prompt to one AI, with the same site, the same client brief and the same tools (`evaluation/baseline-prompt.md`). I ran it twice, once with Claude Sonnet (the same model as the team's fixer) and once with Claude Opus.
+**Baseline:** the same request in one prompt to one AI, with the same site, the same client brief and the same tools (`evaluation/baseline-prompt.md`; `scripts/config.sh` holds the request sentence that both the coordinator and the baseline receive). I ran it twice, once with Claude Sonnet (the same model as the team's fixer) and once with Claude Opus.
 
-**Hidden grader** (`evaluation/grade.js`): written before any run and never shown to any agent. Before scoring the runs, I checked it against the original site (scores 0/11) and against a reference fix I wrote by hand (scores 11/11).
+**Hidden grader** (`evaluation/grade.js`): written before any run and never shown to any agent. Before scoring the runs, I checked it against the original site (scores 0/11) and against a reference fix prepared before any agent run (scores 11/11).
 
 | | Original site | Single prompt (Sonnet) | Single prompt (Opus) | Agent team |
 |---|---|---|---|---|
@@ -114,6 +114,9 @@ On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invis
 - The team's role files include a WCAG manual checklist that the single prompt did not get. That checklist is part of the "company's" process, but it means some of the team's quality comes from better prompts, not from having more agents.
 - I wrote both the checklist and the grader, so their topics overlap. The grader accepts several valid implementations for each check (for example a native `<select>` or a correct ARIA combobox).
 - One run per condition. Results will vary from run to run.
+- The time and token figures were read from each agent session's own usage summary during the rehearsal. The raw session logs are not in the repo, so treat those two rows as approximate.
+- "Hidden" grader means hidden by instruction. `studio/AGENTS.md` tells every agent not to read `../evaluation/`, and Claude Code is also denied read access in `studio/.claude/settings.json`, but nothing technically stops a Codex agent from opening that folder, which also holds the reference fix and the rehearsal outputs. A stricter setup would run the agents from a copy of `studio/` outside the repo.
+- The rehearsal's single prompt was worded slightly differently from the coordinator's request (both wordings are in `evaluation/baseline-prompt.md`). The scripts now give both the same request sentence.
 - In the rehearsal every agent was a Claude model. Opus stood in for Codex as the reviewer, because Codex and Herdr were not available in my environment. The recorded demo uses real Codex inside Herdr, and its results will differ.
 
 ## 6. Prompt engineering techniques used
@@ -137,10 +140,10 @@ On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invis
 ## 7. Limitations (what this does not show)
 
 - **Not a compliance certification.** axe-core finds only part of real accessibility problems. Nothing here was tested with real screen-reader users. The client report says so.
-- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI. The first real Herdr run happens on my own machine.
+- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI, and they only prove that my scripts and my reading of Herdr's commands agree with each other. The test is in the repo: `tests/plumbing-test.sh`. The first real Herdr run happens on my own machine; `scripts/save-run.sh` saves its files to `evaluation/live-run-<date>/`.
 - Small sample: one site, one run per condition.
 
 ## 8. Business notes and a future add-on
 
 - **Realistic pricing for a solo studio:** selling direct to tiny shops is hard, because they are price-sensitive and free widgets compete. The more viable route found in research is white-label, human-verified remediation for small web agencies, at roughly $750–1,500 per site. The AI team does the first pass; a human signs off.
-- **Future add-on: security hardening.** The same audit → fix → adversarial review → report pipeline fits a security review of small business sites: replaying exploits instead of axe, and regression tests as the "do not break" gate. An earlier pilot (`research/security-pilot/`) showed the reviewer correctly rejecting a planted bad security fix. This is a natural second service line.
+- **Future add-on: security hardening.** The same audit → fix → adversarial review → report pipeline fits a security review of small business sites: replaying exploits instead of axe, and regression tests as the "do not break" gate. An earlier pilot (not part of this repo) showed the reviewer correctly rejecting a planted bad security fix. This is a natural second service line.

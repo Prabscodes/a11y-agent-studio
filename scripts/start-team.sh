@@ -22,7 +22,7 @@ echo "Panes: coordinator=$ME auditor=$P_AUD reviewer=$P_REV fixer=$P_FIX reporte
 
 start() { # role pane
   local role=$1 pane=$2 tool kind; tool=$(tool_for_role "$role"); kind=$(herdr_kind "$tool")
-  mapfile -t args < <(interactive_args "$tool")
+  local args=() a; while IFS= read -r a; do args+=("$a"); done < <(interactive_args "$tool")   # (no mapfile: macOS ships bash 3.2)
   echo "Starting $role ($tool) in $pane: herdr agent start $role --kind $kind --pane $pane -- ${args[*]}"
   herdr agent start "$role" --kind "$kind" --pane "$pane" -- "${args[@]}" >/dev/null ||
     echo "  $role did not report ready. Look at its pane: it may want you to trust the folder or sign in. Answer it there."

@@ -6,7 +6,7 @@
 # Without Herdr: DEMO_HEADLESS=1 scripts/run-demo.sh   (same pipeline, no panes; good for a dry run)
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/config.sh"
-KICKOFF="You are the coordinator. Read roles/coordinator.md and CLIENT-BRIEF.md. New client: Harbor & Pine Bakery. A customer couldn't place an order with her keyboard and screen reader. Audit their site for accessibility barriers, get them fixed and independently reviewed, and give me the client report. Run the whole workflow through the team."
+KICKOFF="You are the coordinator. Read roles/coordinator.md and CLIENT-BRIEF.md. $BOSS_REQUEST Run the whole workflow through the team."
 
 [ -d "$REPO_ROOT/node_modules/playwright" ] || { echo "Run 'npm install && npx playwright install chromium' first."; exit 1; }
 "$REPO_ROOT/scripts/reset.sh"
