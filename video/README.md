@@ -1,25 +1,16 @@
-# Demo video (1:54)
+# Demo video (1:59)
 
-`demo.mp4` is a 1280×720 video with a neural-voice narration (Kokoro TTS) and burned-in captions.
+The final video is about 2 minutes, 1280×720, with my own voice and captions of exactly what I say. The rendered file is not committed (it is uploaded separately, link in the top-level README). Narration: `narration.md`.
 
-## What is real and what is a placeholder
-- **Real:** the bakery site before and after (recorded live in a browser), the rehearsal's own files (findings, both REJECT reviews, both APPROVE reviews, the corrected report), and the grader results (from `evaluation/grade.js` and `keyboard-walk.js`, condensed onto one screen and labelled as such).
-- **Labelled on screen:** the rehearsal ran with Claude models only, with Opus standing in for Codex.
-- **Placeholder:** segment 4 (0:34–0:42) is a slot marked **"HERDR CLIP GOES HERE"**. The live Herdr + Codex run has to be recorded on your machine.
+## What is on screen
+- **Live Herdr run:** the start of the run (command typed, agent panes opening, sped up 2×) and the coordinator pane writing a task file and handing it to the reviewer (10×), from a screen recording of the real run.
+- **Live-run files, shown as slides:** the 22 findings, the reviewer's real role file (`studio/roles/reviewer.md`), both REJECT verdicts, and the grader results, condensed onto one screen and labelled as such.
+- **The real site:** before the fixes (Tab skips every "Add to order" button) and after (adding bread, filling in the form and placing the order by keyboard only).
+- The title, problem and team segments come from the earlier rehearsal video, with their old captions covered.
 
-## Dropping in your Herdr clip (one command, needs ffmpeg)
-1. Inside Herdr, screen-record `scripts/run-demo.sh` (QuickTime or OBS). The first minute or two, while the panes fill up and agents start working, is enough.
-2. Run:
-   ```bash
-   ./insert-herdr-clip.sh ~/Desktop/herdr-run.mov 3 120 10
-   ```
-   The arguments are: your file, the second to start from, how many seconds of it to use, and how long the slot should be. This example squeezes 120 s of footage into a 10 s slot (12× speed). The script adds the narration, the caption bar and a "sped up 12×" label, then rebuilds `demo.mp4`.
-3. Keep the slot at 8–12 s so the video stays under 2 minutes. The script prints the final length.
+## How it is built
+1. `node video/live-slides.js <rehearsal-video.mp4> <herdr-recording.mkv> video/demo.mp4` builds the silent picture track and writes the segment timings and script to `voiceover/segments.json`.
+2. `video/voiceover/record.sh` opens a local recorder (http://localhost:8765): it plays the picture muted, shows each line like a teleprompter, and records the mic for exactly that segment (re-takes allowed).
+3. "Build video with my voice" writes `voiceover/demo-my-voice.mp4`: the takes are loudness-normalised and the captions are drawn from each take's transcript (or the script line if a take has no transcript).
 
-If you also capture a real `VERDICT: REJECT` in your own run, you can replace `segments/s06_reject.mp4` the same way, or just mention it in the voice-over.
-
-## Narration script
-See `narration.md`.
-
-## Rebuilding from source (this folder)
-`build.js` records each segment with Playwright (slides are HTML; the site clips drive the real site). `tts.py` and the inline Kokoro call made the narration (model files from the kokoro-onnx GitHub releases). `assemble.sh` cuts and joins the segments with ffmpeg. The paths in these scripts point to the build machine (`/tmp/video`), so adjust them before rerunning. The rendered `demo.mp4` and segments are not committed; they are in the project files.
+Voice takes (`voiceover/takes*/`) and rendered videos are git-ignored. Older files here (`build.js`, `assemble.sh`, `tts.py`, `insert-herdr-clip.sh`) built the first version with a synthetic voice and are kept for reference.

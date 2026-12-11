@@ -36,7 +36,7 @@ Each instruction file has the four required parts: **job, inputs, outputs, quali
 
 The coordinator hands off every task with `../scripts/dispatch.sh <role> <task-file>`, which calls `herdr agent prompt <role> "You are the <role>. Read roles/<role>.md, then do <task-file>…" --wait`. The script then waits until the task file says `Status: DONE`. If the agent is stuck on an approval prompt, it reports that back (exit code 2) so the coordinator can ask the boss to answer it. When the report review approves, the grader prints the team-vs-baseline table automatically.
 
-The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names) and tested the full wiring with stand-in programs (`tests/plumbing-test.sh`, 23 checks); see Limitations.
+The seat-to-tool mapping is in `scripts/config.sh`. `REVIEWER_TOOL=opencode` swaps the reviewer to OpenCode with GLM 5.4 as a fallback. I checked every Herdr command against Herdr 0.9.5's source code (argument parsing and agent-kind names), tested the full wiring with stand-in programs (`tests/plumbing-test.sh`, 23 checks), and then ran the whole team live in Herdr on my own machine (section 5b).
 
 ## 3. Task handoff workflow
 
@@ -130,14 +130,16 @@ After the rehearsal I ran the real setup once on my own machine: `scripts/run-de
 | Hidden manual checks passed (11) | 11 | 11 |
 | Normal-use tests still passing (10) | 10 | 10 |
 | Tab stops with no visible focus | **1** (the map iframe again) | 0 |
+| Order placed with the invalid email `dana@` (checked after the run, see below) | **yes** | no |
 | Code review verdicts | n/a | REJECT → APPROVE |
 | Report review verdicts | n/a | REJECT → REJECT (hit the 2-round cap) |
 | Unqualified "compliant/certified" claims | none | none |
 
 What happened in the review loops:
 - **Code review, round 1 (Codex) rejected a real defect:** on the order form, an email address the browser itself flags as invalid could still submit the order. The fixer closed it in round 2 and the reviewer approved, with the scan at 0 and smoke tests 10/10. (`review-round-1.md`, `review-round-2.md`)
-- **Report review rejected twice.** Round 2 still found two problems: the summary had five sentences where the reporter role asks for three or four, and one sentence still said the "cursor moves" to the first invalid field. The coordinator stopped at the round limit as designed, so **the client report went out with these two small issues still open**. A third round or a human edit would close them.
+- **Report review rejected twice.** Round 2 still found two problems: the summary had five sentences where the reporter role asks for three or four, and one sentence still said the "cursor moves" to the first invalid field. The coordinator stopped at the round limit as designed, so **the client report went out with these two small issues still open**. I closed them by hand afterwards, as the boss, and disclose it here: `client-report-final.md` merges the first two summary sentences (five sentences become four) and replaces "the cursor moves" with "the page takes you straight to" the first problem field. Nothing else changed; `client-report.md` is the report exactly as the team shipped it.
 - The single prompt again left the decorative map iframe as an invisible Tab stop (WCAG 2.4.7), the same defect as in the rehearsal. The team did not.
+- **The single prompt shipped the same email bug that Codex caught on the team side.** After the run I filled the order form on both final sites with Playwright: name, phone, date and time valid, email `dana@`. The single-prompt site (`baseline/site/`) showed "Thanks! Your order is in."; the team's site (`team/final-site/`) refused it. With a valid email (`dana@example.com`) both accepted the order, so the difference is the email check itself. This is one test on one run, added after seeing the team's review, so it is not one of the 11 pre-registered checks. It does show what the review step bought: a single pass had no second agent to catch this.
 
 What did not work well, honestly:
 - **Wall-clock time is not comparable.** The grader reports ~94,000 s (~26 h) for the team against 317 s for the single prompt. Almost all of the team's time was spent waiting on unanswered permission prompts overnight, not working. I did not measure active agent time in this run.
@@ -163,10 +165,14 @@ What did not work well, honestly:
 | Audience-adapted writing for a non-technical reader | `reporter.md` |
 | Cross-model review (Claude fixes, Codex reviews) | team design |
 
+### Prompt iteration after the live run
+
+The live report review rejected round 2 partly because the summary had five sentences instead of three or four. That clashed with the reviewer's own verdict rule, which says style preferences are not REJECT items, and it used up the last review round on a formatting slip. I changed `studio/roles/reviewer.md` so the report gate rejects only for wrong numbers, untested or overstated claims, missing findings or a missing section, and lists small format slips as notes. This change was made after the run and has not been re-run, so its effect is untested.
+
 ## 7. Limitations (what this does not show)
 
 - **Not a compliance certification.** axe-core finds only part of real accessibility problems. Nothing here was tested with real screen-reader users. The client report says so.
-- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI, and they only prove that my scripts and my reading of Herdr's commands agree with each other. The test is in the repo: `tests/plumbing-test.sh`. *Update 2026-12-10:* the real Herdr run has now been done on my own machine; see section 5b and `evaluation/live-run-2026-12-10/`. It worked end to end, but needed a human to answer permission prompts.
+- **One live Herdr run, and it needed a human.** The team ran end to end inside Herdr on my machine (section 5b), but I had to answer tool permission prompts, and `dispatch.sh` missed prompts that Herdr reported as `idle`. Before that run, the Herdr wiring was checked against Herdr 0.9.5's source and with stand-in programs (`tests/plumbing-test.sh`), which test the plumbing, not the AI.
 - Small sample: one site, one run per condition.
 
 ## 8. Business notes and a future add-on

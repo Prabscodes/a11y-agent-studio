@@ -2,28 +2,46 @@
 
 CS4680 Assignment 5. I am the boss. A team of five AI agents running in **Herdr** (Claude Code and Codex) audits a small business website for accessibility barriers, fixes them, independently reviews the fixes (sending work back when they fall short), and writes the owner a plain-English report. The repo also includes a single-prompt baseline and a hidden grader to compare the two.
 
+- **Demo video (1–2 min):** VIDEO LINK GOES HERE
 - **Write-up** (scenario, team design, review loop, comparison, prompt techniques, limitations): [`docs/WRITEUP.md`](docs/WRITEUP.md)
-- **How to run it and record the demo:** [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md)
-- **Results and grader:** [`evaluation/README.md`](evaluation/README.md)
+- **Live Herdr run, all files:** [`evaluation/live-run-2026-12-10/`](evaluation/live-run-2026-12-10/) (settings and grader table in [`RUN-INFO.md`](evaluation/live-run-2026-12-10/RUN-INFO.md))
+- **How to run it:** [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) · **Results and grader:** [`evaluation/README.md`](evaluation/README.md)
 
 ## Where each assignment requirement is met
+
+All evidence below is from the live run inside Herdr on 2026-12-10 (Codex auditor and reviewer, Claude Code coordinator, fixer and reporter).
 
 | Requirement | Where to look |
 |---|---|
 | At least four agent roles, each with its own instruction file (job, inputs, outputs, quality bar) | Five roles: [`studio/roles/`](studio/roles/) (`coordinator.md`, `auditor.md`, `fixer.md`, `reviewer.md`, `reporter.md`) |
-| One coordinator, the only agent the boss talks to | [`studio/roles/coordinator.md`](studio/roles/coordinator.md); `scripts/run-demo.sh` turns the boss's pane into the coordinator |
-| Herdr: every agent in its own terminal in one workspace, at least two AI tools | [`scripts/start-team.sh`](scripts/start-team.sh) (one Herdr pane per agent) and [`scripts/config.sh`](scripts/config.sh) (auditor and reviewer on Codex; coordinator, fixer and reporter on Claude Code) |
-| Coordinator writes a task file for each role | Templates in [`studio/templates/`](studio/templates/); real examples in [`evaluation/rehearsal-2026-12-08/team/tasks/`](evaluation/rehearsal-2026-12-08/team/tasks/) |
-| Agents pick up tasks, save deliverables to an output folder, mark tasks done | [`scripts/dispatch.sh`](scripts/dispatch.sh) (waits for `Status: DONE`); deliverables in [`evaluation/rehearsal-2026-12-08/team/output/`](evaluation/rehearsal-2026-12-08/team/output/) |
+| One coordinator, the only agent the boss talks to | [`studio/roles/coordinator.md`](studio/roles/coordinator.md); `scripts/run-demo.sh` turns the boss's pane into the coordinator. Besides the request, it only received three "that step is finished" nudges when it stalled, and I answered tool permission prompts in the panes (disclosed in [`WRITEUP` 5b](docs/WRITEUP.md#5b-the-live-run-inside-herdr-2026-12-10)) |
+| Herdr: every agent in its own terminal in one workspace, at least two AI tools | [`scripts/start-team.sh`](scripts/start-team.sh) and [`scripts/config.sh`](scripts/config.sh); the live run's settings and tool versions are in [`RUN-INFO.md`](evaluation/live-run-2026-12-10/RUN-INFO.md); the demo video shows the panes |
+| Coordinator writes a task file for each role | Templates in [`studio/templates/`](studio/templates/); the 9 task files it wrote: [`evaluation/live-run-2026-12-10/team/tasks/`](evaluation/live-run-2026-12-10/team/tasks/) |
+| Agents pick up tasks, save deliverables to an output folder, mark tasks done | [`scripts/dispatch.sh`](scripts/dispatch.sh) (waits for `Status: DONE`); every task file above ends `DONE`; deliverables in [`evaluation/live-run-2026-12-10/team/output/`](evaluation/live-run-2026-12-10/team/output/) |
 | No copying work between agents by hand | Handoffs are `herdr agent prompt <role> "…read your role file, then do <task file>" --wait`; prompts name files and never paste content |
-| A reviewer role checks the others' work | [`studio/roles/reviewer.md`](studio/roles/reviewer.md): a code review gate and a report fact-check gate |
-| Work is sent back and improved at least once | Rehearsal: [`review-round-1.md`](evaluation/rehearsal-2026-12-08/team/output/review-round-1.md) (REJECT) → [`fix-notes-round-2.md`](evaluation/rehearsal-2026-12-08/team/output/fix-notes-round-2.md) → [`review-round-2.md`](evaluation/rehearsal-2026-12-08/team/output/review-round-2.md) (APPROVE); the report was also sent back once |
-| Same request to a single AI in one prompt | [`evaluation/baseline-prompt.md`](evaluation/baseline-prompt.md), [`scripts/baseline.sh`](scripts/baseline.sh) |
-| Compare the results; what the team did better or worse | [`docs/WRITEUP.md` section 5](docs/WRITEUP.md#5-demonstration-of-value-team-vs-a-single-prompt); grader in [`evaluation/grade.js`](evaluation/grade.js) |
-| Prompt engineering techniques | [`docs/WRITEUP.md` section 6](docs/WRITEUP.md#6-prompt-engineering-techniques-used) |
-| Final deliverable | Fixed site: [`evaluation/rehearsal-2026-12-08/team/final-site/`](evaluation/rehearsal-2026-12-08/team/final-site/); client report: [`client-report.md`](evaluation/rehearsal-2026-12-08/team/output/client-report.md) |
+| A reviewer role checks the others' work | [`studio/roles/reviewer.md`](studio/roles/reviewer.md): a code review gate and a report fact-check gate, run by Codex while Claude Code fixes |
+| Work is sent back and improved at least once | Code: [`review-round-1.md`](evaluation/live-run-2026-12-10/team/output/review-round-1.md) (REJECT: an invalid email still placed an order) → [`fix-notes-round-2.md`](evaluation/live-run-2026-12-10/team/output/fix-notes-round-2.md) → [`review-round-2.md`](evaluation/live-run-2026-12-10/team/output/review-round-2.md) (APPROVE). Report: [`report-review-round-1.md`](evaluation/live-run-2026-12-10/team/output/report-review-round-1.md) (REJECT: untested screen-reader claims) → revised report |
+| Same request to a single AI in one prompt | [`evaluation/baseline-prompt.md`](evaluation/baseline-prompt.md), [`scripts/baseline.sh`](scripts/baseline.sh); its output: [`evaluation/live-run-2026-12-10/baseline/`](evaluation/live-run-2026-12-10/baseline/) |
+| Compare the results; what the team did better or worse | [`docs/WRITEUP.md` 5b](docs/WRITEUP.md#5b-the-live-run-inside-herdr-2026-12-10); grader in [`evaluation/grade.js`](evaluation/grade.js) |
+| Prompt engineering techniques | [`docs/WRITEUP.md` section 6](docs/WRITEUP.md#6-prompt-engineering-techniques-used), including one prompt fix made after the live run |
+| Final deliverable | Fixed site: [`evaluation/live-run-2026-12-10/team/final-site/`](evaluation/live-run-2026-12-10/team/final-site/); client report: [`client-report-final.md`](evaluation/live-run-2026-12-10/team/output/client-report-final.md) (the team's version is `client-report.md`; my two small edits are disclosed in the write-up) |
 
-**What kind of evidence this is.** The dress rehearsal in `evaluation/rehearsal-2026-12-08/` ran the full workflow with real AI agents, but headless and with Claude models in every seat (Opus stood in for Codex). The Herdr wiring was checked against Herdr's source code and with stand-in programs (`tests/plumbing-test.sh`). A live Herdr + Codex run, once saved with `scripts/save-run.sh`, appears as `evaluation/live-run-<date>/`. If that folder is absent, the only real-agent evidence in this repo is the rehearsal.
+## Live run result (one run per condition)
+
+| | Agent team (Herdr) | Single prompt (Claude) |
+|---|---|---|
+| axe WCAG A/AA violations (original site: 73) | 0 | 0 |
+| Hidden manual checks passed (of 11) | 11 | 11 |
+| Site still works (of 10 tests) | 10 | 10 |
+| Tab stops with no visible focus | 0 | 1 (map iframe) |
+| Order placed with invalid email `dana@` (checked after the run) | no | yes |
+| Code review | REJECT → APPROVE | no review |
+| Report review | REJECT → REJECT (2-round cap; two small items fixed by hand) | no review |
+| Time | not comparable: the team sat waiting overnight for my approval clicks | 317 s |
+
+The team did not fix better than one strong prompt; it **checked** better. Its reviewer caught an email bug that the single prompt shipped, and it left no invisible focus stop. What it did worse: far more time and tokens, permission prompts that needed a human, and a report loop that ran out of rounds on a formatting point. A clean axe scan is not proof of WCAG conformance.
+
+An earlier dress rehearsal (headless, Claude models in every seat) is in [`evaluation/rehearsal-2026-12-08/`](evaluation/rehearsal-2026-12-08/) and section 4 of the write-up.
 
 ## Layout
 
@@ -53,17 +71,6 @@ scripts/preflight.sh        # checks node, browser, herdr, claude, codex
 herdr                       # then, inside the Herdr pane, from the repo root:
 scripts/run-demo.sh         # starts the whole team, the baseline and the grader with one command
 ```
-After a run, `scripts/save-run.sh` copies its files into `evaluation/live-run-<date>/`. To re-check the published numbers: `node evaluation/grade.js evaluation/rehearsal-2026-12-08/team/final-site` (or any other site folder there).
+After a run, `scripts/save-run.sh` copies its files into `evaluation/live-run-<date>/`. To re-check the published numbers: `node evaluation/grade.js evaluation/live-run-2026-12-10/team/final-site` (or the `baseline/site` folder next to it).
 
 Reviewer fallback: `REVIEWER_TOOL=opencode scripts/run-demo.sh` (OpenCode + GLM; model id in `scripts/config.sh`). Dry run without Herdr: `DEMO_HEADLESS=1 scripts/run-demo.sh`.
-
-## Rehearsal result (one run per condition, Claude models only)
-
-| | axe WCAG violations | Hidden manual checks (11) | Site still works (10) | Review rounds |
-|---|---|---|---|---|
-| Original site | 73 | 0 | 10 | n/a |
-| Single prompt (Sonnet) | 0 | 10 | 10 | n/a |
-| Single prompt (Opus) | 0 | 11 | 10 | n/a |
-| Agent team | 0 | 11 | 10 | code: REJECT → APPROVE; report: REJECT → APPROVE (both real, unplanted) |
-
-The team's advantage was verification. It caught an invisible keyboard focus stop that every single-prompt run left in place. Its report gate also caught an untested screen-reader claim. The cost was about 3–5× the time and 7–8× the tokens. A clean axe scan is not proof of WCAG conformance.

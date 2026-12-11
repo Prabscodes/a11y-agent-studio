@@ -1,23 +1,27 @@
-# Narration script (as voiced in demo.mp4)
+# Narration (final video)
 
-**0:00 · s01_title** — This is Harbor Access Studio: a one-person accessibility company, where I'm the boss and the staff are AI agents.
+Spoken by me, recorded line by line with `voiceover/`. The captions show exactly what I said in each take (transcribed), so a few lines differ slightly from the written script. Written script: `voiceover/segments.json` (`text`); spoken words: `caption`.
 
-**0:08 · s02_problem** — My client is a small bakery. A customer couldn't order with her keyboard. Pressing Tab skips every Add to order button, and the scanner reports seventy-three violations.
+**0:00 · s01_title** (8.5 s): Some users can only use a keyboard or a screen reader, and a lot of small shop sites lock them out.
 
-**0:20 · s03_team** — I only talk to the coordinator. It writes a task file for each role and hands it off: a Codex auditor and reviewer, and a Claude Code fixer and report writer. Each role has its own instruction file.
+**0:08 · s02_problem** (9.5 s): My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so pressing Tab skips right past Add to Order.
 
-**0:34 · s04_herdr** — One command starts the whole team in Herdr, each agent in its own terminal.
+**0:18 · s03_team** (13.5 s): Full audits often cost more than small shops can afford to pay, so my whole staff is AI agents. I talk only to the coordinator, and it hands out jobs: audit, fix, review, and report.
 
-**0:42 · s05_audit** — In the dress rehearsal, the auditor found nineteen barriers, each with evidence, including problems no scanner can see.
+**0:31 · s04_herdr** (11 s): Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.
 
-**0:50 · s06_reject** — The fixer cleared every scanner error. But the reviewer tabbed through the page and rejected it: the map took keyboard focus with no visible outline. Round two fixed it, and it was approved.
+**0:42 · s05_audit** (10 s): First, the auditor runs axe, an automated scanner, and gets 73 hits. Then it checks by hand and narrows it to 22 real barriers.
 
-**1:03 · s07_report** — The reviewer also fact-checked the client report, and rejected a claim about screen readers, because nobody had tested with one. The report was corrected.
+**0:52 · s05b_roles** (10 s): Each agent's role file sets its job, inputs, outputs, and quality bar. The reviewer's one says, "Assume every fix is broken until it's proven."
 
-**1:14 · s08_grader** — A hidden grader, which no agent saw, then compared the team with a single prompt to one AI. Both cleared the scanner. One single prompt shipped a broken pause button, and every single prompt left the invisible focus stop.
+**1:02 · s06_reject** (10 s): The reviewer is a different model, so no one grades their own work. It caught the form accepting a half-typed email and sent it back.
 
-**1:29 · s09_verdict** — So the team's value is verification, not raw fixing. It caught real mistakes, even its own overclaim, but took three to five times longer.
+**1:12 · s07_report** (10.5 s): It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged 2 small fixes for me.
 
-**1:40 · s10_after** — Now keyboard users can reach every control and place an order.
+**1:23 · s08_grader** (12.5 s): Then I gave the same job to a single AI. Both passed 11 withheld tests, but the solo one still accepted that broken email and lost keyboard focus on the map.
 
-**1:47 · s11_close** — No compliance claims. Next, the same pipeline could offer security hardening.
+**1:35 · s09_verdict** (8 s): So the team doesn't necessarily fix better, but it checks better, and it catches mistakes before the client ever sees them.
+
+**1:43 · s10_after** (7.5 s): Now a keyboard user can add bread, fill in the form, and place the order. No mouse needed.
+
+**1:51 · s11_close** (8.5 s): One honest limitation is that tests can check for accessibility, but they cannot prove it. Real users have to try it first.

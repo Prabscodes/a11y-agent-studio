@@ -45,4 +45,6 @@ Check `output/client-report.md` before it goes to the client. You do not edit it
 2. **Claims.** No "compliant", "ADA compliant", "certified", "fully accessible", "guaranteed", and no claim that a fix was tested in a way it was not (for example, screen-reader testing that never happened).
 3. **Coverage.** Every Critical and Serious finding appears in plain words. Anything the code review left open appears under "What still needs a person".
 4. **Format.** The five sections in `roles/reporter.md`, under about 700 words (count them: `wc -w`), no unexplained jargon.
+
+REJECT the report only for items 1–3 (a wrong number, an untested or overstated claim, a missing Critical/Serious finding or open item) or a missing section. Small format slips that do not change what the owner understands (a sentence over a limit, a few words over the length, one wording choice) are listed as notes for the reporter, not REJECT items; this is the same "style is not a REJECT item" rule as the code review.
 Write `output/report-review-round-M.md`, with the first line exactly `VERDICT: APPROVE` or `VERDICT: REJECT`, then a checklist with evidence and, on REJECT, numbered items `P1, P2, …` saying what the reporter must change. Set `Status: DONE` in your task file.

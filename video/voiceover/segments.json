@@ -1,0 +1,98 @@
+[
+ {
+  "id": "s01_title",
+  "start": 0,
+  "dur": 8.5,
+  "text": "Some users can only use a keyboard or a screen reader, and a lot of small shop sites lock them out.",
+  "caption": "Some users can only use a keyboard or a screen reader, and a lot of small shop sites lock them out.",
+  "caption_take": "9b83bd64d1d72f9fb6e0ae7d382095721f55be7c"
+ },
+ {
+  "id": "s02_problem",
+  "start": 8.5,
+  "dur": 9.5,
+  "text": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so pressing Tab skips right past Add to order.",
+  "caption": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so pressing Tab skips right past Add to Order.",
+  "caption_take": "83b790394951c891bd6b2727ac5b490bfdc614a4"
+ },
+ {
+  "id": "s03_team",
+  "start": 18,
+  "dur": 13.5,
+  "text": "Full audits cost more than most small shops can pay, so my whole staff is AI agents. I only talk to the coordinator, and it hands out jobs: audit, fix, review and report.",
+  "caption": "Full audits often cost more than small shops can afford to pay, so my whole staff is AI agents. I talk only to the coordinator, and it hands out jobs: audit, fix, review, and report.",
+  "caption_take": "237fd77767576d30b0623d1799090afe0d8fe27a"
+ },
+ {
+  "id": "s04_herdr",
+  "start": 31.5,
+  "dur": 11,
+  "text": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
+  "caption": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
+  "caption_take": "8c87c5d744ad557fdeb774db15b698c68c668e72"
+ },
+ {
+  "id": "s05_audit",
+  "start": 42.5,
+  "dur": 10,
+  "text": "First, the auditor runs axe, an automated scanner, and gets seventy-three hits. Then it checks by hand and narrows it to twenty-two real barriers.",
+  "caption": "First, the auditor runs axe, an automated scanner, and gets 73 hits. Then it checks by hand and narrows it to 22 real barriers.",
+  "caption_take": "1665fb77273b7ee450d3164c9ae9aeb3141d9ddb"
+ },
+ {
+  "id": "s05b_roles",
+  "start": 52.5,
+  "dur": 10,
+  "text": "Each agent's role file sets its job, inputs, outputs and quality bar. The reviewer's one says: assume every fix is broken until it's proven.",
+  "caption": "Each agent's role file sets its job, inputs, outputs, and quality bar. The reviewer's one says, \"Assume every fix is broken until it's proven.\"",
+  "caption_take": "6870b72c6cc259e8007742c4bf13bb3974e49902"
+ },
+ {
+  "id": "s06_reject",
+  "start": 62.5,
+  "dur": 10,
+  "text": "The reviewer's a different model, so no one grades their own work. It caught the form accepting a half-typed email, and sent it back.",
+  "caption": "The reviewer is a different model, so no one grades their own work. It caught the form accepting a half-typed email and sent it back.",
+  "caption_take": "d67204248e0cfc532b0435fabe69d4fde93d1cc9"
+ },
+ {
+  "id": "s07_report",
+  "start": 72.5,
+  "dur": 10.5,
+  "text": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
+  "caption": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged 2 small fixes for me.",
+  "caption_take": "b4ab6c41a2902af478fff8815cbec4e9447bb573"
+ },
+ {
+  "id": "s08_grader",
+  "start": 83,
+  "dur": 12.5,
+  "text": "Then I gave the same job to a single AI. Both passed eleven hidden tests, but the solo one still accepted that broken email, and lost keyboard focus on the map.",
+  "caption": "Then I gave the same job to a single AI. Both passed 11 withheld tests, but the solo one still accepted that broken email and lost keyboard focus on the map.",
+  "caption_take": "42124379a33a0d42017edb074ad78a201342096e"
+ },
+ {
+  "id": "s09_verdict",
+  "start": 95.5,
+  "dur": 8,
+  "text": "So the team doesn't fix better. It checks better, and it catches mistakes before the client ever sees them.",
+  "caption": "So the team doesn't necessarily fix better, but it checks better, and it catches mistakes before the client ever sees them.",
+  "caption_take": "8cff4464579c1eacaa29e23d61bd569aa6b6e637"
+ },
+ {
+  "id": "s10_after",
+  "start": 103.5,
+  "dur": 7.5,
+  "text": "Now a keyboard user can add bread, fill in the form, and place the order, no mouse needed.",
+  "caption": "Now a keyboard user can add bread, fill in the form, and place the order. No mouse needed.",
+  "caption_take": "e588c9fd09a093ed5d12be34dcdbb411ef5bc2a9"
+ },
+ {
+  "id": "s11_close",
+  "start": 111,
+  "dur": 8.5,
+  "text": "One honest limit: tests can check for accessibility, but they can't prove it. Real people still need to try it.",
+  "caption": "One honest limitation is that tests can check for accessibility, but they cannot prove it. Real users have to try it first.",
+  "caption_take": "be1d6de9881bf9fa95746fbc4850800a08993099"
+ }
+]
