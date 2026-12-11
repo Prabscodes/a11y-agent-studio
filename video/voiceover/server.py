@@ -77,7 +77,13 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=str(HERE), **k)
 
+    def end_headers(self):
+        # Never let the browser reuse an old script, video or take.
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def do_GET(self):
+        self.path = self.path.split("?")[0]
         if self.path == "/demo.mp4":
             data = VIDEO.read_bytes()
             self.send_response(200); self.send_header("Content-Type", "video/mp4")

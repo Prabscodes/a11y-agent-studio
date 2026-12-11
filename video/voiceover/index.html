@@ -51,10 +51,10 @@ const $ = id => document.getElementById(id);
 let segs = [], takes = {}, cur = 0, mic = null, busy = false;
 
 async function init() {
-  segs = await (await fetch('segments.json')).json();
-  takes = await (await fetch('takes.json')).json();
+  segs = await (await fetch('segments.json?' + Date.now())).json();
+  takes = await (await fetch('takes.json?' + Date.now())).json();
   // Load the whole video as a blob so seeking works without range requests.
-  v.src = URL.createObjectURL(await (await fetch('demo.mp4')).blob());
+  v.src = URL.createObjectURL(await (await fetch('demo.mp4?' + Date.now())).blob());
   render(); select(0);
 }
 function render() {

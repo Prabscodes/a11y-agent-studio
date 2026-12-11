@@ -14,18 +14,18 @@ const FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
 
 // id, seconds, narration. About 2.3 spoken words per second at most.
 const SCRIPT = [
-  ['s01_title', 8.5, "Some people use only a keyboard, or a screen reader that reads aloud. Many small shop sites lock them out."],
-  ['s02_problem', 11.0, "My bakery client's custom-built site uses clickable boxes, not real buttons, for Add to order, so the keyboard skips them. The axe checker flagged seventy-three issues."],
-  ['s03_team', 13.0, "Full audits are too pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out the jobs: audit, fix, review, report."],
-  ['s04_herdr', 11.0, "Here's the live run. One command opens Codex and Claude Code agents, each in its own terminal. The coordinator writes each one a task file."],
-  ['s05_audit', 5.5, "First, the auditor found twenty-two barriers, each with evidence."],
-  ['s05b_roles', 10.0, "Each agent follows a role file: its job, inputs, outputs and quality bar. The reviewer's says: assume every fix is incomplete until proven."],
-  ['s06_reject', 11.5, "The reviewer is a different AI. It found the order form still took an email with nothing after the at sign, and sent it back."],
-  ['s07_report', 10.5, "It also checks the client report against what was tested. It caught untested screen reader claims, then flagged two small fixes for me."],
-  ['s08_grader', 12.5, "I compared it with one AI and a single prompt, using eleven tests no agent saw. Both passed. The solo AI left one spot where keyboard focus goes invisible."],
-  ['s09_verdict', 8.5, "So the team doesn't fix better. It checks better, and catches mistakes before the client sees them."],
-  ['s10_after', 8.5, "Now a keyboard user can add bread, fill in the form, and place the order."],
-  ['s11_close', 8.0, "One honest limit: tests can't prove full accessibility. Real users still need to try it."],
+  ['s01_title', 8.5, "Some users can only use a keyboard or a screen reader, and a lot of small shop sites lock them out."],
+  ['s02_problem', 11.0, "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order. The axe checker found seventy-three issues."],
+  ['s03_team', 13.0, "Full audits are pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out jobs accordingly: audit, fix, review and report."],
+  ['s04_herdr', 11.0, "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file."],
+  ['s05_audit', 5.5, "Firstly, the auditor found 22 barriers, each with evidence."],
+  ['s05b_roles', 10.0, "Each agent has a role file with its job, inputs, outputs and quality bar. The reviewer's says, assume every fix is incomplete until proven."],
+  ['s06_reject', 11.5, "The reviewer's a different model, so no one grades their own work. It caught the form accepting a half-typed email, and sent it back."],
+  ['s07_report', 10.5, "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me."],
+  ['s08_grader', 13.5, "Against a solo AI with the same request, both passed eleven hidden tests. But the solo AI still took the broken email, and lost keyboard focus on the map."],
+  ['s09_verdict', 8.5, "So from the evidence, it doesn't fix better, it checks better, and catches mistakes before the client sees them."],
+  ['s10_after', 8.5, "Now a keyboard user can add bread, fill in the form, and place the order, no mouse needed."],
+  ['s11_close', 8.0, "An honest limit: tests can check accessibility, not prove it. Real users still have to try it."],
 ];
 let t = 0; const SEGS = SCRIPT.map(([id, dur, text]) => { const s = { id, start: +t.toFixed(3), dur, text }; t += dur; return s; });
 const S = Object.fromEntries(SEGS.map(s => [s.id, s]));
@@ -63,7 +63,7 @@ const slides = {
   s08_grader: page(`<div class="tag">Live run · grader never shown to any agent</div><div class="slide"><h2>Hidden grader: team vs one prompt</h2><div class="term">${[
     ['<span class="b">$ node evaluation/grade.js</span> <span class="y">original site</span>', 0.3], ['  axe WCAG violations: <span class="r">73</span>   manual checks: <span class="r">0/11</span>', 1.0],
     ['<span class="b">$ node evaluation/grade.js</span> <span class="y">agent team (Herdr)</span>', 2.6], ['  axe WCAG violations: <span class="g">0</span>    manual checks: <span class="g">11/11</span>   invisible focus stops: <span class="g">0</span>', 3.3],
-    ['<span class="b">$ node evaluation/grade.js</span> <span class="y">single prompt (Claude)</span>', 5.6], ['  axe WCAG violations: <span class="g">0</span>    manual checks: <span class="g">11/11</span>   invisible focus stops: <span class="r">1</span> <span class="r">(map iframe)</span>', 6.3]
+    ['<span class="b">$ node evaluation/grade.js</span> <span class="y">single prompt (Claude)</span>', 5.6], ['  axe WCAG violations: <span class="g">0</span>    manual checks: <span class="g">11/11</span>   invisible focus stops: <span class="r">1</span> <span class="r">(map iframe)</span>', 6.3], ['  <span class="r">email "dana@" still places an order</span> <span class="y">(checked after the run)</span>', 7.4]
   ].map(([l, a]) => `<div class="fade" data-at="${a}">${l}</div>`).join('')}</div>
     <div class="fade sub" data-at="8.5" style="margin-top:14px;font-size:17px">"Invisible focus stops" is an extra measurement, not one of the 11 tests written before the runs. One run per condition.</div></div>`),
   s09_verdict: page(`<div class="slide"><h2>Verdict: the team's value is checking</h2>
@@ -71,7 +71,7 @@ const slides = {
     <tr><td>Scanner violations left</td><td>0</td><td>0</td></tr>
     <tr><td>Hidden manual tests</td><td>11/11</td><td>11/11</td></tr>
     <tr><td>Invisible focus stops</td><td>0</td><td style="color:#ff7b72">1</td></tr>
-    <tr class="fade" data-at="1.5"><td>Own mistakes caught before delivery</td><td style="color:#7ee787">2 (bad email accepted, report overclaim)</td><td>no review step</td></tr>
+    <tr class="fade" data-at="1.5"><td>Own mistakes caught before delivery</td><td style="color:#7ee787">2 (bad email accepted, report overclaim)</td><td>no review step; shipped the same email bug</td></tr>
     <tr class="fade" data-at="4.0"><td>Time</td><td colspan="2" style="color:#cfd8d2">Not comparable: the live run sat waiting for my approvals</td></tr></table></div>`),
   s11_close: page(`<div class="slide" style="display:flex;flex-direction:column;justify-content:center">
     <h2>Honest limits</h2><div class="sub" style="font-size:24px;line-height:1.6">• A clean scan is not proof of WCAG conformance. Nothing was tested with real screen-reader users.<br>• One run per condition. The live run needed me to answer tool permission prompts.</div>
