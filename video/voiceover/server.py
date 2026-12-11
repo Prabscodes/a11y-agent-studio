@@ -26,7 +26,7 @@ FONT = next((f for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"] if P
 def captions():
     """Cover the old burned-in caption bar and write the new spoken line, so captions match the voice."""
     d = HERE / ".captions"; d.mkdir(exist_ok=True)
-    f = ["drawbox=x=0:y=ih-98:w=iw:h=98:color=0x262626:t=fill"]
+    f = ["drawbox=x=0:y=ih-132:w=iw:h=132:color=0x262626:t=fill"]
     for s in SEGS:
         size, lines = 25, textwrap.wrap(s["text"], 78)
         if len(lines) > 2:
