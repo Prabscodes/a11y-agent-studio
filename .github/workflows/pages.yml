@@ -20,12 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Assemble site
-        run: |
-          mkdir -p _site
-          cp pages/index.html _site/index.html
-          cp -r studio/client-site _site/original
-          cp -r evaluation/live-run-2026-12-10/team/final-site _site/team
-          cp -r evaluation/live-run-2026-12-10/baseline/site _site/single-prompt
+        run: bash scripts/build-pages.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:
