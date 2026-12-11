@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Voice-over recorder</title>
+<style>
+  :root { --bg:#12201a; --panel:#1c2e26; --text:#eef3ef; --muted:#9db3a7; --accent:#e8c27a; --rec:#e05a4f; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui, sans-serif; }
+  main { display:grid; grid-template-columns: 1fr 360px; gap:20px; padding:20px; max-width:1500px; margin:auto; }
+  video { width:100%; border-radius:8px; background:#000; }
+  #prompter { margin-top:16px; padding:20px 24px; background:var(--panel); border-radius:8px; min-height:7em; }
+  #prompter .now { font-size:30px; line-height:1.35; }
+  #prompter .next { margin-top:14px; color:var(--muted); font-size:16px; }
+  #status { margin-top:10px; font-size:18px; color:var(--accent); min-height:1.5em; }
+  .bar { height:8px; background:#33473d; border-radius:4px; margin-top:12px; overflow:hidden; }
+  .bar > div { height:100%; width:0; background:var(--accent); }
+  ol { list-style:none; padding:0; margin:0; }
+  li { background:var(--panel); border-radius:8px; padding:10px 12px; margin-bottom:8px; cursor:pointer; border:2px solid transparent; }
+  li.sel { border-color:var(--accent); }
+  li .t { font-size:13px; color:var(--muted); }
+  li .ok { color:#7fd49a; font-weight:600; }
+  button { font:inherit; padding:10px 16px; border-radius:6px; border:0; cursor:pointer; margin:6px 6px 0 0; }
+  #rec { background:var(--rec); color:#fff; font-weight:700; }
+  #play, #next, #build { background:#3a5a4b; color:var(--text); }
+  #build { background:var(--accent); color:#1b1b1b; font-weight:700; width:100%; margin-top:12px; }
+  .hint { color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <video id="v" muted playsinline></video>
+    <div id="prompter"><div class="now" id="now"></div><div class="next" id="nextline"></div>
+      <div class="bar"><div id="prog"></div></div></div>
+    <div id="status">Pick a segment on the right, then press Record.</div>
+    <button id="rec">● Record this segment (R)</button>
+    <button id="play">▶ Play my take (P)</button>
+    <button id="next">Next segment → (N)</button>
+    <p class="hint">Recording starts after a 3-2-1 count and stops by itself when the segment ends. The video plays muted,
+      so the AI voice is not recorded. Use headphones only if you want to hear your take back. Re-record any segment as often as you like; the last take wins.</p>
+  </section>
+  <aside>
+    <ol id="list"></ol>
+    <button id="build">Build video with my voice</button>
+    <p class="hint" id="buildmsg">Segments you have not recorded keep the AI voice.</p>
+  </aside>
+</main>
+<script>
+const v = document.getElementById('v'), list = document.getElementById('list');
+const $ = id => document.getElementById(id);
+let segs = [], takes = {}, cur = 0, mic = null, busy = false;
+
+async function init() {
+  segs = await (await fetch('segments.json')).json();
+  takes = await (await fetch('takes.json')).json();
+  // Load the whole video as a blob so seeking works without range requests.
+  v.src = URL.createObjectURL(await (await fetch('demo.mp4')).blob());
+  render(); select(0);
+}
+function render() {
+  list.innerHTML = '';
+  segs.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.className = i === cur ? 'sel' : '';
+    li.innerHTML = `<div class="t">${i + 1}. ${s.start.toFixed(1)}s, ${s.dur.toFixed(1)}s long ${takes[s.id] ? '<span class="ok">✓ recorded</span>' : ''}</div>${s.text}`;
+    li.onclick = () => !busy && select(i);
+    list.appendChild(li);
+  });
+}
+function select(i) {
+  cur = i; const s = segs[i];
+  $('now').textContent = s.text;
+  $('nextline').textContent = segs[i + 1] ? 'Next: ' + segs[i + 1].text : '';
+  $('prog').style.width = '0';
+  v.pause(); v.currentTime = s.start + 0.01;
+  render();
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+async function record() {
+  if (busy) return; busy = true;
+  const s = segs[cur];
+  try {
+    mic = mic || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } });
+  } catch (e) { $('status').textContent = 'Microphone blocked: allow it in the address bar and try again.'; busy = false; return; }
+  v.currentTime = s.start + 0.01;
+  for (const n of [3, 2, 1]) { $('status').textContent = `Get ready… ${n}`; await sleep(800); }
+  const rec = new MediaRecorder(mic), chunks = [];
+  rec.ondataavailable = e => chunks.push(e.data);
+  const done = new Promise(r => rec.onstop = r);
+  rec.start(); await v.play();
+  $('status').textContent = '● Recording… read the line above';
+  const t0 = performance.now();
+  while (performance.now() - t0 < s.dur * 1000) {
+    $('prog').style.width = Math.min(100, (performance.now() - t0) / (s.dur * 10)) + '%';
+    await sleep(50);
+  }
+  rec.stop(); v.pause(); v.currentTime = s.start + 0.01; await done;
+  const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+  const r = await fetch('/take/' + s.id, { method: 'POST', body: blob });
+  takes[s.id] = (await r.json()).ok;
+  $('status').textContent = takes[s.id] ? 'Saved. Press P to hear it, R to redo, N for the next segment.' : 'Saving failed.';
+  busy = false; render();
+}
+async function playTake() {
+  const s = segs[cur]; if (!takes[s.id] || busy) return;
+  const a = new Audio('takes/' + s.id + '.webm?' + Date.now());
+  v.currentTime = s.start + 0.01; v.play(); a.play();
+  a.onended = () => v.pause();
+}
+async function build() {
+  $('buildmsg').textContent = 'Building…';
+  const r = await (await fetch('/build', { method: 'POST' })).json();
+  $('buildmsg').textContent = r.ok ? 'Done: ' + r.out : 'Build failed: ' + r.error;
+}
+$('rec').onclick = record; $('play').onclick = playTake; $('build').onclick = build;
+$('next').onclick = () => !busy && cur < segs.length - 1 && select(cur + 1);
+document.onkeydown = e => { const k = e.key.toLowerCase();
+  if (k === 'r') record(); if (k === 'p') playTake(); if (k === 'n') $('next').onclick(); };
+init();
+</script>
+</body>
+</html>

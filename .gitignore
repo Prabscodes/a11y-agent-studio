@@ -9,3 +9,5 @@ runs/
 video/*.mp4
 video/out/
 video/seg/
+video/voiceover/takes/
+video/voiceover/demo-my-voice.mp4
