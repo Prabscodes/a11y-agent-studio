@@ -136,7 +136,7 @@
         </tbody>
       </table>
       </div>
-      <p class="verdict"><strong>The honest takeaway:</strong> the team did not fix better than one strong prompt; it <em>checked</em> better. Its reviewer caught an email bug the single prompt shipped. It cost far more time and tokens, and it still missed three bugs a human walkthrough found. A clean automated scan is not proof of WCAG conformance, and this is one run per condition.</p>
+      <p class="verdict"><strong>The takeaway:</strong> the team did not fix better than one strong prompt; it <em>checked</em> better. Its reviewer caught an email bug the single prompt shipped. It cost far more time and tokens, and it still missed three bugs a human walkthrough found. A clean automated scan is not proof of WCAG conformance, and this is one run per condition.</p>
       <p>
         <button type="button" class="btn" data-open="run/comparison.md" data-title="Grader output (comparison.md)">Raw grader output</button>
         <button type="button" class="btn" data-open="run/baseline-report.md" data-title="Single-prompt report">Single-prompt report</button>
@@ -162,7 +162,7 @@ npm run walkthrough -- evaluation/live-run-2026-12-10/team/final-site</code></pr
         <p>Needs Herdr, Claude Code and Codex CLI, signed in, on Linux or macOS.</p>
 <pre><code>scripts/preflight.sh --ai
 scripts/run-demo.sh</code></pre>
-        <p>Then tell the coordinator: "New client: Harbor &amp; Pine Bakery. Please audit, fix, review and report." Setup details are in the <a href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/DEMO-SCRIPT.md">demo script</a>.</p>
+        <p>Run <code>run-demo.sh</code> inside a Herdr pane. It starts the four workers and sends the client's request to the coordinator; you answer any permission prompts in the agents' panes. Setup details are in <a href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/DEMO-SCRIPT.md">Running the demo</a>.</p>
       </div>
     </div>
   </section>

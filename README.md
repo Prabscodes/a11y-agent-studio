@@ -3,6 +3,7 @@
 CS4680 Assignment 5. I am the boss. A team of five AI agents running in **Herdr** (Claude Code and Codex) audits a small business website for accessibility barriers, fixes them, independently reviews the fixes (sending work back when they fall short), and writes the owner a plain-English report. The repo also includes a single-prompt baseline and a hidden grader to compare the two.
 
 - **Demo video (1–2 min):** [https://youtu.be/abUjKwvtFA0](https://youtu.be/abUjKwvtFA0) (unlisted YouTube)
+- **Interactive replay of the live run:** [prabscodes.github.io/a11y-agent-studio](https://prabscodes.github.io/a11y-agent-studio/)
 - **Write-up** (scenario, team design, review loop, comparison, prompt techniques, limitations): [`docs/WRITEUP.md`](docs/WRITEUP.md)
 - **Live Herdr run, all files:** [`evaluation/live-run-2026-12-10/`](evaluation/live-run-2026-12-10/) (settings and grader table in [`RUN-INFO.md`](evaluation/live-run-2026-12-10/RUN-INFO.md))
 - **How to run it:** [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) · **Results and grader:** [`evaluation/README.md`](evaluation/README.md)
@@ -74,7 +75,7 @@ An earlier dress rehearsal (headless, Claude models in every seat) is in [`evalu
 ## Layout
 
 ```
-studio/                  ← the agents' workspace (start Herdr here)
+studio/                  the agents' workspace
   CLIENT-BRIEF.md        client request, do-not-break hooks, honesty rule
   AGENTS.md, CLAUDE.md   shared rules (read automatically by Codex / Claude Code)
   roles/                 one instruction file per agent: job, inputs, outputs, quality bar
@@ -84,9 +85,11 @@ studio/                  ← the agents' workspace (start Herdr here)
   client-site/           the client's original site (3 pages, planted WCAG problems)
   work/site/             the team's working copy
   tools/                 audit.js (axe-core), smoke.js (site still works), keyboard-walk.js
-scripts/                 run-demo.sh (one command), dispatch.sh (handoffs), start-team.sh, baseline.sh, watch-and-grade.sh, preflight.sh, save-run.sh, config.sh
-evaluation/              hidden grader, baseline prompt, reference fix, rehearsal results (agents never see this)
-docs/                    write-up and demo script
+scripts/                 run-demo.sh (one command), dispatch.sh (handoffs), start-team.sh, baseline.sh, watch-and-grade.sh, preflight.sh, save-run.sh, config.sh;
+                         view-sites.js (npm run sites), build-pages.sh (GitHub Pages build)
+evaluation/              hidden grader, walkthrough, baseline prompt, reference fix, live-run and rehearsal results (agents never see this)
+pages/                   the GitHub Pages replay of the live run
+docs/                    write-up and how to run the demo
 tests/                   plumbing-test.sh: runs the whole demo with stand-in programs instead of Herdr and the AI tools
 video/                   sources for the demo video
 ```

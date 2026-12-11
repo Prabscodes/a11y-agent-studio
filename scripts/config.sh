@@ -11,7 +11,7 @@ BASELINE_TOOL="${BASELINE_TOOL:-claude}"
 OPENCODE_MODEL="${OPENCODE_MODEL:-zai-coding-plan/glm-5.4}"
 
 # Codex sandbox for the Codex seats. If Codex cannot launch the test browser, try CODEX_SANDBOX=danger-full-access
-# (only on a machine/folder you trust) and mention it in the write-up.
+# (only on a machine and folder you trust).
 CODEX_SANDBOX="${CODEX_SANDBOX:-workspace-write}"
 
 # Per-handoff time limit (ms) for an agent to finish its task.
