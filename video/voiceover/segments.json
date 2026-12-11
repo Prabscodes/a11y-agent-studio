@@ -8,18 +8,18 @@
  {
   "id": "s02_problem",
   "start": 8.5,
-  "dur": 11,
-  "text": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order. The axe checker found seventy-three issues."
+  "dur": 8.5,
+  "text": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order."
  },
  {
   "id": "s03_team",
-  "start": 19.5,
+  "start": 17,
   "dur": 13,
   "text": "Full audits are pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out jobs accordingly: audit, fix, review and report."
  },
  {
   "id": "s04_herdr",
-  "start": 32.5,
+  "start": 30,
   "dur": 11,
   "text": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
   "caption": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
@@ -27,27 +27,25 @@
  },
  {
   "id": "s05_audit",
-  "start": 43.5,
-  "dur": 5.5,
-  "text": "Firstly, the auditor found 22 barriers, each with evidence.",
-  "caption": "Firstly, the auditor found 22 barriers, each with evidence.",
-  "caption_take": "a561622b8045bdba01ad6e4ea2e76ed92910a003"
+  "start": 41,
+  "dur": 8.5,
+  "text": "Firstly, the auditor ran the axe scanner, which flagged seventy-three issues, then checked by hand and found twenty-two real barriers."
  },
  {
   "id": "s05b_roles",
-  "start": 49,
+  "start": 49.5,
   "dur": 10,
   "text": "Each agent has a role file with its job, inputs, outputs and quality bar. The reviewer's says, assume every fix is incomplete until proven."
  },
  {
   "id": "s06_reject",
-  "start": 59,
+  "start": 59.5,
   "dur": 11.5,
   "text": "The reviewer's a different model, so no one grades their own work. It caught the form accepting a half-typed email, and sent it back."
  },
  {
   "id": "s07_report",
-  "start": 70.5,
+  "start": 71,
   "dur": 10.5,
   "text": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
   "caption": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
@@ -55,14 +53,14 @@
  },
  {
   "id": "s08_grader",
-  "start": 81,
+  "start": 81.5,
   "dur": 13.5,
   "text": "Against a solo AI with the same request, both passed eleven hidden tests. But the solo AI still took the broken email, and lost keyboard focus on the map."
  },
  {
   "id": "s09_verdict",
-  "start": 94.5,
-  "dur": 8.5,
+  "start": 95,
+  "dur": 8,
   "text": "So from the evidence, it doesn't fix better, it checks better, and catches mistakes before the client sees them."
  },
  {

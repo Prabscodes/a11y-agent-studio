@@ -15,15 +15,15 @@ const FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
 // id, seconds, narration. About 2.3 spoken words per second at most.
 const SCRIPT = [
   ['s01_title', 8.5, "Some users can only use a keyboard or a screen reader, and a lot of small shop sites lock them out."],
-  ['s02_problem', 11.0, "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order. The axe checker found seventy-three issues."],
+  ['s02_problem', 8.5, "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order."],
   ['s03_team', 13.0, "Full audits are pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out jobs accordingly: audit, fix, review and report."],
   ['s04_herdr', 11.0, "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file."],
-  ['s05_audit', 5.5, "Firstly, the auditor found 22 barriers, each with evidence."],
+  ['s05_audit', 8.5, "Firstly, the auditor ran the axe scanner, which flagged seventy-three issues, then checked by hand and found twenty-two real barriers."],
   ['s05b_roles', 10.0, "Each agent has a role file with its job, inputs, outputs and quality bar. The reviewer's says, assume every fix is incomplete until proven."],
   ['s06_reject', 11.5, "The reviewer's a different model, so no one grades their own work. It caught the form accepting a half-typed email, and sent it back."],
   ['s07_report', 10.5, "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me."],
   ['s08_grader', 13.5, "Against a solo AI with the same request, both passed eleven hidden tests. But the solo AI still took the broken email, and lost keyboard focus on the map."],
-  ['s09_verdict', 8.5, "So from the evidence, it doesn't fix better, it checks better, and catches mistakes before the client sees them."],
+  ['s09_verdict', 8, "So from the evidence, it doesn't fix better, it checks better, and catches mistakes before the client sees them."],
   ['s10_after', 8.5, "Now a keyboard user can add bread, fill in the form, and place the order, no mouse needed."],
   ['s11_close', 8.0, "An honest limit: tests can check accessibility, not prove it. Real users still have to try it."],
 ];
