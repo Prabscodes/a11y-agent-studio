@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor & Pine Bakery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="index.html"><img src="img/logo.svg" width="160" height="48" alt="Harbor &amp; Pine Bakery, home"></a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="index.html" class="current" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="order.html">Order ahead</a>
+        <a href="order.html" class="cart"><img src="img/bag.svg" width="22" height="22" alt=""><span class="visually-hidden">Your order, items: </span><span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="carousel" aria-roledescription="carousel" aria-label="Featured bakes">
+      <div class="slides" aria-live="off">
+        <div class="slide active" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="img/hero-1.svg" alt=""><div class="caption">Fresh sourdough every morning</div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="img/hero-2.svg" alt=""><div class="caption">Butter croissants, laminated by hand</div></div>
+        <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="img/hero-3.svg" alt=""><div class="caption">Rye loaves with local grain</div></div>
+      </div>
+      <button type="button" class="arrow prev" aria-label="Previous slide">‹</button>
+      <button type="button" class="arrow next" aria-label="Next slide">›</button>
+      <button type="button" class="pause" aria-pressed="false">Pause slideshow</button>
+    </section>
+    <div class="wrap">
+      <h1 class="hero-title">Baked slow, by the harbor.</h1>
+      <p class="tagline">Small-batch breads and pastries since 2011.</p>
+
+      <h2>This week&#39;s specials</h2>
+      <div class="grid">
+        <div class="card"><img src="img/cinnamon.svg" alt=""><div class="body"><h3>Cardamom cinnamon knot</h3><p class="muted">Swedish-style, glazed with orange syrup.</p><a href="menu.html">Read more<span class="visually-hidden"> about the cardamom cinnamon knot</span></a></div></div>
+        <div class="card"><img src="img/rye.svg" alt=""><div class="body"><h3>Dark harbor rye</h3><p class="muted">40% rye, caraway, a 36-hour ferment.</p><a href="menu.html">Read more<span class="visually-hidden"> about the dark harbor rye</span></a></div></div>
+        <div class="card"><img src="img/eclair.svg" alt=""><div class="body"><h3>Espresso éclair</h3><p class="muted">Choux, coffee crème, dark glaze.</p><a href="menu.html">Read more<span class="visually-hidden"> about the espresso éclair</span></a></div></div>
+      </div>
+
+      <h2>Stay in the loop</h2>
+      <form class="newsletter">
+        <label for="nl-email" class="visually-hidden">Email address</label>
+        <input id="nl-email" type="email" placeholder="Your email address" autocomplete="email">
+        <button class="btn" type="submit">Sign up</button>
+        <span class="nl-msg" role="status"></span>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>
+      <div class="social">
+        <a href="https://instagram.com/" aria-label="Harbor &amp; Pine on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#2f4a3a" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#2f4a3a" stroke-width="2"/></svg></a>
+        <a href="https://facebook.com/" aria-label="Harbor &amp; Pine on Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#2f4a3a"/></svg></a>
+      </div>
+      <iframe title="Map: 14 Wharf Street, Port Alder" srcdoc="&lt;p style=&quot;font-family:sans-serif;padding:10px&quot;&gt;Map: 14 Wharf Street, Port Alder&lt;/p&gt;"></iframe>
+      <p>© 2026 Harbor &amp; Pine Bakery. <a href="#">Privacy policy</a></p>
+    </div>
+  </footer>
+  <script src="js/site.js"></script>
+</body>
+</html>

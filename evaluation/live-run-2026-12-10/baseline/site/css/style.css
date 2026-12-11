@@ -1,0 +1,90 @@
+/* Harbor & Pine Bakery — site styles */
+* { box-sizing: border-box; }
+/* Visible keyboard focus ring (the old rule removed all focus outlines). */
+:focus-visible { outline: 3px solid #2f4a3a; outline-offset: 2px; }
+body { margin: 0; font-family: Helvetica, Arial, sans-serif; background: #fbf7f0; color: #3b3b3b; line-height: 1.5; }
+a { color: #2f4a3a; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+main:focus { outline: none; }
+
+/* Text that only screen readers announce */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 10px; top: -60px; z-index: 20; background: #2f4a3a; color: #fff; padding: 10px 14px; border-radius: 4px; font-weight: 700; }
+.skip-link:focus { top: 10px; outline-color: #e8c27a; }
+
+/* header */
+.site-header { background: #fff; border-bottom: 1px solid #eadfcd; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav a { margin-left: 22px; text-decoration: none; color: #2f4a3a; font-weight: 600; }
+.nav a.current { color: #86622c; text-decoration: underline; text-underline-offset: 4px; }
+.burger { display: none; background: none; border: 0; cursor: pointer; padding: 8px; }
+.burger span { display: block; width: 22px; height: 2px; background: #2f4a3a; margin: 4px 0; }
+.cart { position: relative; margin-left: 22px; }
+.cart #cart-count { position: absolute; top: -6px; right: -10px; background: #e8c27a; color: #2f4a3a; font-weight: 700; border-radius: 10px; font-size: 11px; padding: 0 6px; }
+@media (max-width: 700px) {
+  .burger { display: block; }
+  .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: #fff; padding: 12px 20px; z-index: 10; }
+  .nav.open { display: block; }
+  .nav a { display: block; margin: 10px 0; }
+}
+
+/* hero carousel */
+.carousel { position: relative; height: 340px; overflow: hidden; background: #e9d8c0; }
+.carousel .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s, visibility .6s; }
+.carousel .slide.active { opacity: 1; visibility: visible; }
+.carousel .slide img { width: 100%; height: 100%; object-fit: cover; }
+.carousel .caption { position: absolute; left: 40px; bottom: 40px; color: #fff; font-size: 15px; background: rgba(47,74,58,.9); padding: 6px 12px; border-radius: 4px; }
+.carousel .arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 20px; background: rgba(255,255,255,.85); text-align: center; line-height: 40px; padding: 0; cursor: pointer; font-size: 20px; color: #2f4a3a; }
+.carousel .prev { left: 14px; } .carousel .next { right: 14px; }
+.carousel .pause { position: absolute; right: 14px; bottom: 14px; border: 0; border-radius: 4px; background: rgba(255,255,255,.9); color: #2f4a3a; font: inherit; font-size: 14px; font-weight: 600; padding: 6px 10px; cursor: pointer; }
+.hero-title { font-family: Georgia, serif; font-size: 40px; font-weight: normal; color: #2f4a3a; margin: 36px 0 6px; }
+.tagline { color: #6e6658; font-size: 18px; margin: 0 0 30px; }
+
+/* cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; margin-bottom: 40px; }
+.card { background: #fff; border: 1px solid #eadfcd; border-radius: 8px; overflow: hidden; }
+.card img { width: 100%; height: 150px; object-fit: cover; display: block; }
+.card .body { padding: 14px 16px 18px; }
+.card h2, .card h3 { margin: 0 0 4px; font-family: Georgia, serif; color: #2f4a3a; font-size: 18px; }
+.price { color: #86622c; font-weight: 700; }
+.muted { color: #6e6658; font-size: 14px; }
+.add-btn { display: inline-block; margin-top: 10px; background: #e8c27a; color: #2f4a3a; border: 0; padding: 8px 14px; border-radius: 4px; cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; }
+.add-btn:hover { background: #d9ad5c; }
+.allergen-link { margin-left: 10px; color: #606060; font: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 4px 2px; min-height: 24px; }
+
+/* menu filters */
+.filters { margin: 24px 0; }
+.filters .tab { display: inline-block; padding: 8px 16px; margin-right: 8px; border: 0; border-radius: 18px; background: #efe6d6; color: #5c5c5c; font: inherit; cursor: pointer; }
+.filters .tab.active { background: #2f4a3a; color: #fff; }
+.search { padding: 8px 12px; border: 1px solid #8c8270; border-radius: 4px; width: 240px; }
+
+/* modal */
+.modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 30; }
+.modal-backdrop.show { display: block; }
+.modal { position: fixed; top: 20%; left: 50%; transform: translateX(-50%); width: 360px; max-width: 92vw; background: #fff; border-radius: 8px; padding: 24px; }
+.modal .close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; font-size: 22px; line-height: 1; cursor: pointer; color: #5c5c5c; background: none; border: 0; padding: 0; }
+
+/* forms */
+.form-row { margin-bottom: 16px; }
+.form-row label { display: block; font-weight: 600; margin-bottom: 4px; color: #2f4a3a; }
+input, select, textarea { font: inherit; padding: 9px 12px; border: 1px solid #8c8270; border-radius: 4px; width: 100%; max-width: 420px; background: #fff; }
+.invalid { border-color: #b3261e !important; border-width: 2px; }
+.error { margin: 4px 0 0; color: #b3261e; font-size: 14px; font-weight: 600; }
+.error:empty { display: none; }
+.req { color: #b3261e; }
+.btn { background: #e8c27a; color: #2f4a3a; border: 0; padding: 12px 22px; border-radius: 4px; font-weight: 700; cursor: pointer; font-size: 15px; }
+.btn:hover { background: #d9ad5c; }
+.success { display: none; margin-top: 18px; padding: 14px; background: #e6f2ea; color: #2f6b43; border-radius: 4px; }
+.success.show { display: block; }
+
+/* footer */
+.site-footer { background: #f6efe4; padding: 30px 0; margin-top: 40px; color: #5f594f; font-size: 14px; }
+.site-footer .social a { display: inline-block; margin-right: 8px; padding: 4px; }
+.site-footer iframe { width: 100%; max-width: 420px; height: 140px; border: 0; }
+.site-footer iframe:focus { outline: 3px solid #2f4a3a; outline-offset: 2px; }
+.newsletter input { max-width: 260px; display: inline-block; }
+
+/* Visitors who ask their device for less motion get no fades. */
+@media (prefers-reduced-motion: reduce) {
+  .carousel .slide { transition: none; }
+}

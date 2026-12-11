@@ -1,0 +1,39 @@
+{
+  "siteDir": "work/site",
+  "scannedAt": "2026-12-11T02:00:03.041Z",
+  "items": [],
+  "wcagCount": 0,
+  "bestPracticeCount": 0,
+  "raw": [
+    {
+      "page": "index.html",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "page": "menu.html",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "page": "order.html",
+      "viewport": "desktop",
+      "violations": []
+    },
+    {
+      "page": "index.html",
+      "viewport": "mobile",
+      "violations": []
+    },
+    {
+      "page": "menu.html",
+      "viewport": "mobile",
+      "violations": []
+    },
+    {
+      "page": "order.html",
+      "viewport": "mobile",
+      "violations": []
+    }
+  ]
+}

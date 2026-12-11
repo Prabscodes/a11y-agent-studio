@@ -1,0 +1,3251 @@
+{
+  "siteDir": "client-site",
+  "scannedAt": "2026-12-10T12:11:15.902Z",
+  "items": [
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".current",
+      "html": "<a href=\"index.html\" class=\"current\">Home</a>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".tagline",
+      "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card:nth-child(1) > .body > .muted",
+      "html": "<p class=\"muted\">Swedish-style, glazed with orange syrup.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card:nth-child(2) > .body > .muted",
+      "html": "<p class=\"muted\">40% rye, caraway, a 36-hour ferment.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card:nth-child(3) > .body > .muted",
+      "html": "<p class=\"muted\">Choux, coffee crème, dark glaze.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".btn",
+      "html": "<button class=\"btn\" type=\"submit\">Sign up</button>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "p:nth-child(4)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "frame-title",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Frames must have an accessible name",
+      "target": "iframe",
+      "html": "<iframe srcdoc=\"&lt;p style=&quot;font-family:sans-serif;padding:10px&quot;&gt;Map: 14 Wharf Street, Port Alder&lt;/p&gt;\"></iframe>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "html-has-lang",
+      "impact": "serious",
+      "wcag": true,
+      "help": "<html> element must have a lang attribute",
+      "target": "html",
+      "html": "<html>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"logo.svg\"]",
+      "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"bag.svg\"]",
+      "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"cinnamon.svg\"]",
+      "html": "<img src=\"img/cinnamon.svg\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"rye.svg\"]",
+      "html": "<img src=\"img/rye.svg\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"eclair.svg\"]",
+      "html": "<img src=\"img/eclair.svg\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "landmark-one-main",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Document should have one main landmark",
+      "target": "html",
+      "html": "<html>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"instagram.com/\"]",
+      "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"facebook.com/\"]",
+      "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "meta-viewport",
+      "impact": "moderate",
+      "wcag": true,
+      "help": "Zooming and scaling must not be disabled",
+      "target": "meta[name=\"viewport\"]",
+      "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "page-has-heading-one",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Page should contain a level-one heading",
+      "target": "html",
+      "html": "<html>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".nav",
+      "html": "<div class=\"nav\">\n        <a href=\"index.html\" class=\"current\">Home</a>\n        <a href=\"menu.html\">Menu</a>\n        <a href=\"order.html\">Order ahead</a>\n      "
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".carousel",
+      "html": "<div class=\"carousel\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".hero-title",
+      "html": "<div class=\"hero-title\">Baked slow, by the harbor.</div>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".tagline",
+      "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "h3:nth-child(3)",
+      "html": "<h3>This week's specials</h3>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".grid",
+      "html": "<div class=\"grid\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "h3:nth-child(5)",
+      "html": "<h3>Stay in the loop</h3>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "input",
+      "html": "<input type=\"email\" placeholder=\"Your email address\">"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "p:nth-child(4)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".current",
+      "html": "<a href=\"menu.html\" class=\"current\">Menu</a>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-filter=\"bread\"]",
+      "html": "<div class=\"tab\" data-filter=\"bread\">Breads</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-filter=\"pastry\"]",
+      "html": "<div class=\"tab\" data-filter=\"pastry\">Pastries</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .muted",
+      "html": "<p class=\"muted\">Our house loaf, naturally leavened.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .price",
+      "html": "<span class=\"price\">$9.50</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"9.50\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Country sourdough\" data-price=\"9.50\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Wheat, rye.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Country sourdough\" data-allergens=\"Wheat, rye.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .muted",
+      "html": "<p class=\"muted\">Crackly crust, open crumb.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .price",
+      "html": "<span class=\"price\">$4.25</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"4.25\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Harbor baguette\" data-price=\"4.25\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Wheat.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Harbor baguette\" data-allergens=\"Wheat.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .muted",
+      "html": "<p class=\"muted\">40% rye with caraway.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .price",
+      "html": "<span class=\"price\">$8.75</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"8.75\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Dark harbor rye\" data-price=\"8.75\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Rye, wheat, caraway.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Dark harbor rye\" data-allergens=\"Rye, wheat, caraway.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .muted",
+      "html": "<p class=\"muted\">Laminated with cultured butter.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .price",
+      "html": "<span class=\"price\">$3.95</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"3.95\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Butter croissant\" data-price=\"3.95\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Wheat, milk, egg.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Butter croissant\" data-allergens=\"Wheat, milk, egg.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .muted",
+      "html": "<p class=\"muted\">Glazed with orange syrup.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .price",
+      "html": "<span class=\"price\">$4.50</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"4.50\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Cardamom cinnamon knot\" data-price=\"4.50\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Wheat, milk, egg, orange.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Cardamom cinnamon knot\" data-allergens=\"Wheat, milk, egg, orange.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .muted",
+      "html": "<p class=\"muted\">Choux with coffee crème.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .price",
+      "html": "<span class=\"price\">$5.25</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "div[data-price=\"5.25\"]",
+      "html": "<div class=\"add-btn\" data-name=\"Espresso éclair\" data-price=\"5.25\">Add to order</div>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "span[data-allergens=\"Wheat, milk, egg, coffee.\"]",
+      "html": "<span class=\"allergen-link\" data-name=\"Espresso éclair\" data-allergens=\"Wheat, milk, egg, coffee.\">Allergens</span>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".wrap > p:nth-child(3)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "heading-order",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Heading levels should only increase by one",
+      "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > h4",
+      "html": "<h4>Country sourdough</h4>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"logo.svg\"]",
+      "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"bag.svg\"]",
+      "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"sourdough.svg\"]",
+      "html": "<img src=\"img/sourdough.svg\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"rye.svg\"]",
+      "html": "<img src=\"img/rye.svg\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"cinnamon.svg\"]",
+      "html": "<img src=\"img/cinnamon.svg\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "landmark-one-main",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Document should have one main landmark",
+      "target": "html",
+      "html": "<html lang=\"en\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"instagram.com/\"]",
+      "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"facebook.com/\"]",
+      "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "meta-viewport",
+      "impact": "moderate",
+      "wcag": true,
+      "help": "Zooming and scaling must not be disabled",
+      "target": "meta[name=\"viewport\"]",
+      "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".nav",
+      "html": "<div class=\"nav\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"menu.html\" class=\"current\">Menu</a>\n        <a href=\"order.html\">Order ahead</a>\n      "
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "body > .wrap",
+      "html": "<div class=\"wrap\">"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".wrap > p:nth-child(3)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "tabindex",
+      "impact": "serious",
+      "wcag": false,
+      "help": "Elements should not have tabindex greater than zero",
+      "target": "input",
+      "html": "<input class=\"search\" type=\"text\" placeholder=\"Search the menu\" tabindex=\"1\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".current",
+      "html": "<a href=\"order.html\" class=\"current\">Order ahead</a>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".muted",
+      "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": ".btn",
+      "html": "<button class=\"btn\" type=\"submit\">Place order</button>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "color-contrast",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "target": "p:nth-child(3)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "heading-order",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Heading levels should only increase by one",
+      "target": "h3",
+      "html": "<h3>Your order</h3>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"logo.svg\"]",
+      "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Images must have alternative text",
+      "target": "img[src$=\"bag.svg\"]",
+      "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "label",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Form elements must have labels",
+      "target": "#name",
+      "html": "<input id=\"name\" name=\"name\" type=\"text\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "landmark-one-main",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "Document should have one main landmark",
+      "target": "html",
+      "html": "<html lang=\"en\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"instagram.com/\"]",
+      "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "link-name",
+      "impact": "serious",
+      "wcag": true,
+      "help": "Links must have discernible text",
+      "target": "a[href$=\"facebook.com/\"]",
+      "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "meta-viewport",
+      "impact": "moderate",
+      "wcag": true,
+      "help": "Zooming and scaling must not be disabled",
+      "target": "meta[name=\"viewport\"]",
+      "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".wrap > a[href=\"index.html\"]",
+      "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".nav",
+      "html": "<div class=\"nav\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"menu.html\">Menu</a>\n        <a href=\"order.html\" class=\"current\">Order ahead</a>\n      "
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "h1",
+      "html": "<h1>Order ahead</h1>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".muted",
+      "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "h3",
+      "html": "<h3>Your order</h3>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "#order-summary",
+      "html": "<ul id=\"order-summary\"><li>Your order is empty.</li></ul>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(1)",
+      "html": "<div class=\"form-row\"><label>Full name <span class=\"req\">*</span></label><input id=\"name\" name=\"name\" type=\"text\"></div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(2)",
+      "html": "<div class=\"form-row\"><input id=\"email\" name=\"email\" type=\"email\" placeholder=\"Email *\"></div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(3)",
+      "html": "<div class=\"form-row\"><input id=\"phone\" name=\"phone\" type=\"tel\" placeholder=\"Phone *\"></div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(4)",
+      "html": "<div class=\"form-row\"><label for=\"pickup_date\">Pickup date <span class=\"req\">*</span></label><input id=\"pickup_date\" name=\"pickup_date\" type=\"date\"></div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(5) > label",
+      "html": "<label>Pickup time <span class=\"req\">*</span></label>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".selected",
+      "html": "<div class=\"selected\">Choose a time</div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(6)",
+      "html": "<div class=\"form-row\">\n        <select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>\n      </div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": ".form-row:nth-child(7)",
+      "html": "<div class=\"form-row\"><label for=\"notes\">Notes for the baker</label><textarea id=\"notes\" name=\"notes\" rows=\"3\"></textarea></div>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "p:nth-child(1)",
+      "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "region",
+      "impact": "moderate",
+      "wcag": false,
+      "help": "All page content should be contained by landmarks",
+      "target": "p:nth-child(3)",
+      "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "desktop",
+        "mobile"
+      ],
+      "rule": "select-name",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Select element must have an accessible name",
+      "target": "select",
+      "html": "<select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>"
+    },
+    {
+      "page": "index.html",
+      "viewports": [
+        "mobile"
+      ],
+      "rule": "button-name",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Buttons must have discernible text",
+      "target": ".burger",
+      "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>"
+    },
+    {
+      "page": "menu.html",
+      "viewports": [
+        "mobile"
+      ],
+      "rule": "button-name",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Buttons must have discernible text",
+      "target": "button",
+      "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>"
+    },
+    {
+      "page": "order.html",
+      "viewports": [
+        "mobile"
+      ],
+      "rule": "button-name",
+      "impact": "critical",
+      "wcag": true,
+      "help": "Buttons must have discernible text",
+      "target": ".burger",
+      "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>"
+    }
+  ],
+  "wcagCount": 73,
+  "bestPracticeCount": 39,
+  "raw": [
+    {
+      "page": "index.html",
+      "viewport": "desktop",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": ".current",
+              "html": "<a href=\"index.html\" class=\"current\">Home</a>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.85 (foreground color: #b8935a, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".tagline",
+              "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.36 (foreground color: #a3a3a3, background color: #fbf7f0, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(1) > .body > .muted",
+              "html": "<p class=\"muted\">Swedish-style, glazed with orange syrup.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(2) > .body > .muted",
+              "html": "<p class=\"muted\">40% rye, caraway, a 36-hour ferment.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(3) > .body > .muted",
+              "html": "<p class=\"muted\">Choux, coffee crème, dark glaze.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".btn",
+              "html": "<button class=\"btn\" type=\"submit\">Sign up</button>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(4)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "frame-title",
+          "impact": "serious",
+          "help": "Frames must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "iframe",
+              "html": "<iframe srcdoc=\"&lt;p style=&quot;font-family:sans-serif;padding:10px&quot;&gt;Map: 14 Wharf Street, Port Alder&lt;/p&gt;\"></iframe>",
+              "summary": "Fix any of the following:   Element has no title attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag311"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix any of the following:   The <html> element does not have a lang attribute"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"bag.svg\"]",
+              "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"cinnamon.svg\"]",
+              "html": "<img src=\"img/cinnamon.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"rye.svg\"]",
+              "html": "<img src=\"img/rye.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"eclair.svg\"]",
+              "html": "<img src=\"img/eclair.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix all of the following:   Page must have a level-one heading"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".nav",
+              "html": "<div class=\"nav\">\n        <a href=\"index.html\" class=\"current\">Home</a>\n        <a href=\"menu.html\">Menu</a>\n        <a href=\"order.html\">Order ahead</a>\n      ",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".carousel",
+              "html": "<div class=\"carousel\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".hero-title",
+              "html": "<div class=\"hero-title\">Baked slow, by the harbor.</div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".tagline",
+              "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3:nth-child(3)",
+              "html": "<h3>This week's specials</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".grid",
+              "html": "<div class=\"grid\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3:nth-child(5)",
+              "html": "<h3>Stay in the loop</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "input",
+              "html": "<input type=\"email\" placeholder=\"Your email address\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(4)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "menu.html",
+      "viewport": "desktop",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": ".current",
+              "html": "<a href=\"menu.html\" class=\"current\">Menu</a>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.85 (foreground color: #b8935a, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-filter=\"bread\"]",
+              "html": "<div class=\"tab\" data-filter=\"bread\">Breads</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 4.3 (foreground color: #6b6b6b, background color: #efe6d6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-filter=\"pastry\"]",
+              "html": "<div class=\"tab\" data-filter=\"pastry\">Pastries</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 4.3 (foreground color: #6b6b6b, background color: #efe6d6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .muted",
+              "html": "<p class=\"muted\">Our house loaf, naturally leavened.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .price",
+              "html": "<span class=\"price\">$9.50</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"9.50\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Country sourdough\" data-price=\"9.50\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, rye.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Country sourdough\" data-allergens=\"Wheat, rye.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .muted",
+              "html": "<p class=\"muted\">Crackly crust, open crumb.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .price",
+              "html": "<span class=\"price\">$4.25</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"4.25\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Harbor baguette\" data-price=\"4.25\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Harbor baguette\" data-allergens=\"Wheat.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .muted",
+              "html": "<p class=\"muted\">40% rye with caraway.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .price",
+              "html": "<span class=\"price\">$8.75</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"8.75\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Dark harbor rye\" data-price=\"8.75\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Rye, wheat, caraway.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Dark harbor rye\" data-allergens=\"Rye, wheat, caraway.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .muted",
+              "html": "<p class=\"muted\">Laminated with cultured butter.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .price",
+              "html": "<span class=\"price\">$3.95</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"3.95\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Butter croissant\" data-price=\"3.95\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Butter croissant\" data-allergens=\"Wheat, milk, egg.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .muted",
+              "html": "<p class=\"muted\">Glazed with orange syrup.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .price",
+              "html": "<span class=\"price\">$4.50</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"4.50\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Cardamom cinnamon knot\" data-price=\"4.50\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg, orange.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Cardamom cinnamon knot\" data-allergens=\"Wheat, milk, egg, orange.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .muted",
+              "html": "<p class=\"muted\">Choux with coffee crème.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .price",
+              "html": "<span class=\"price\">$5.25</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"5.25\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Espresso éclair\" data-price=\"5.25\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg, coffee.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Espresso éclair\" data-allergens=\"Wheat, milk, egg, coffee.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".wrap > p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > h4",
+              "html": "<h4>Country sourdough</h4>",
+              "summary": "Fix any of the following:   Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"bag.svg\"]",
+              "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"sourdough.svg\"]",
+              "html": "<img src=\"img/sourdough.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"rye.svg\"]",
+              "html": "<img src=\"img/rye.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"cinnamon.svg\"]",
+              "html": "<img src=\"img/cinnamon.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".nav",
+              "html": "<div class=\"nav\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"menu.html\" class=\"current\">Menu</a>\n        <a href=\"order.html\">Order ahead</a>\n      ",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "body > .wrap",
+              "html": "<div class=\"wrap\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".wrap > p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "tabindex",
+          "impact": "serious",
+          "help": "Elements should not have tabindex greater than zero",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "input",
+              "html": "<input class=\"search\" type=\"text\" placeholder=\"Search the menu\" tabindex=\"1\">",
+              "summary": "Fix any of the following:   Element has a tabindex greater than 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "order.html",
+      "viewport": "desktop",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": ".current",
+              "html": "<a href=\"order.html\" class=\"current\">Order ahead</a>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.85 (foreground color: #b8935a, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".muted",
+              "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.2 (foreground color: #b0a898, background color: #fbf7f0, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".btn",
+              "html": "<button class=\"btn\" type=\"submit\">Place order</button>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "h3",
+              "html": "<h3>Your order</h3>",
+              "summary": "Fix any of the following:   Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"bag.svg\"]",
+              "html": "<img src=\"img/bag.svg\" width=\"22\" height=\"22\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "#name",
+              "html": "<input id=\"name\" name=\"name\" type=\"text\">",
+              "summary": "Fix any of the following:   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".nav",
+              "html": "<div class=\"nav\">\n        <a href=\"index.html\">Home</a>\n        <a href=\"menu.html\">Menu</a>\n        <a href=\"order.html\" class=\"current\">Order ahead</a>\n      ",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h1",
+              "html": "<h1>Order ahead</h1>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".muted",
+              "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3",
+              "html": "<h3>Your order</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "#order-summary",
+              "html": "<ul id=\"order-summary\"><li>Your order is empty.</li></ul>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(1)",
+              "html": "<div class=\"form-row\"><label>Full name <span class=\"req\">*</span></label><input id=\"name\" name=\"name\" type=\"text\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(2)",
+              "html": "<div class=\"form-row\"><input id=\"email\" name=\"email\" type=\"email\" placeholder=\"Email *\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(3)",
+              "html": "<div class=\"form-row\"><input id=\"phone\" name=\"phone\" type=\"tel\" placeholder=\"Phone *\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(4)",
+              "html": "<div class=\"form-row\"><label for=\"pickup_date\">Pickup date <span class=\"req\">*</span></label><input id=\"pickup_date\" name=\"pickup_date\" type=\"date\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(5) > label",
+              "html": "<label>Pickup time <span class=\"req\">*</span></label>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".selected",
+              "html": "<div class=\"selected\">Choose a time</div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(6)",
+              "html": "<div class=\"form-row\">\n        <select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>\n      </div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(7)",
+              "html": "<div class=\"form-row\"><label for=\"notes\">Notes for the baker</label><textarea id=\"notes\" name=\"notes\" rows=\"3\"></textarea></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "select",
+              "html": "<select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>",
+              "summary": "Fix any of the following:   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "index.html",
+      "viewport": "mobile",
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".burger",
+              "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>",
+              "summary": "Fix any of the following:   Element does not have inner text that is visible to screen readers   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": ".tagline",
+              "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.36 (foreground color: #a3a3a3, background color: #fbf7f0, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(1) > .body > .muted",
+              "html": "<p class=\"muted\">Swedish-style, glazed with orange syrup.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(2) > .body > .muted",
+              "html": "<p class=\"muted\">40% rye, caraway, a 36-hour ferment.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card:nth-child(3) > .body > .muted",
+              "html": "<p class=\"muted\">Choux, coffee crème, dark glaze.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".btn",
+              "html": "<button class=\"btn\" type=\"submit\">Sign up</button>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(4)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "frame-title",
+          "impact": "serious",
+          "help": "Frames must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "iframe",
+              "html": "<iframe srcdoc=\"&lt;p style=&quot;font-family:sans-serif;padding:10px&quot;&gt;Map: 14 Wharf Street, Port Alder&lt;/p&gt;\"></iframe>",
+              "summary": "Fix any of the following:   Element has no title attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "html-has-lang",
+          "impact": "serious",
+          "help": "<html> element must have a lang attribute",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag311"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix any of the following:   The <html> element does not have a lang attribute"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"cinnamon.svg\"]",
+              "html": "<img src=\"img/cinnamon.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"rye.svg\"]",
+              "html": "<img src=\"img/rye.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"eclair.svg\"]",
+              "html": "<img src=\"img/eclair.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html>",
+              "summary": "Fix all of the following:   Page must have a level-one heading"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".carousel",
+              "html": "<div class=\"carousel\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".hero-title",
+              "html": "<div class=\"hero-title\">Baked slow, by the harbor.</div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".tagline",
+              "html": "<p class=\"tagline\">Small-batch breads and pastries since 2011.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3:nth-child(3)",
+              "html": "<h3>This week's specials</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".grid",
+              "html": "<div class=\"grid\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3:nth-child(5)",
+              "html": "<h3>Stay in the loop</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "input",
+              "html": "<input type=\"email\" placeholder=\"Your email address\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(4)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "menu.html",
+      "viewport": "mobile",
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "button",
+              "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>",
+              "summary": "Fix any of the following:   Element does not have inner text that is visible to screen readers   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": "div[data-filter=\"bread\"]",
+              "html": "<div class=\"tab\" data-filter=\"bread\">Breads</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 4.3 (foreground color: #6b6b6b, background color: #efe6d6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-filter=\"pastry\"]",
+              "html": "<div class=\"tab\" data-filter=\"pastry\">Pastries</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 4.3 (foreground color: #6b6b6b, background color: #efe6d6, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .muted",
+              "html": "<p class=\"muted\">Our house loaf, naturally leavened.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > .price",
+              "html": "<span class=\"price\">$9.50</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"9.50\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Country sourdough\" data-price=\"9.50\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, rye.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Country sourdough\" data-allergens=\"Wheat, rye.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .muted",
+              "html": "<p class=\"muted\">Crackly crust, open crumb.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(2) > .body > .price",
+              "html": "<span class=\"price\">$4.25</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"4.25\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Harbor baguette\" data-price=\"4.25\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Harbor baguette\" data-allergens=\"Wheat.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .muted",
+              "html": "<p class=\"muted\">40% rye with caraway.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(3) > .body > .price",
+              "html": "<span class=\"price\">$8.75</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"8.75\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Dark harbor rye\" data-price=\"8.75\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Rye, wheat, caraway.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Dark harbor rye\" data-allergens=\"Rye, wheat, caraway.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .muted",
+              "html": "<p class=\"muted\">Laminated with cultured butter.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(4) > .body > .price",
+              "html": "<span class=\"price\">$3.95</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"3.95\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Butter croissant\" data-price=\"3.95\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Butter croissant\" data-allergens=\"Wheat, milk, egg.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .muted",
+              "html": "<p class=\"muted\">Glazed with orange syrup.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(5) > .body > .price",
+              "html": "<span class=\"price\">$4.50</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"4.50\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Cardamom cinnamon knot\" data-price=\"4.50\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg, orange.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Cardamom cinnamon knot\" data-allergens=\"Wheat, milk, egg, orange.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .muted",
+              "html": "<p class=\"muted\">Choux with coffee crème.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.35 (foreground color: #b0a898, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".card.product[data-category=\"pastry\"]:nth-child(6) > .body > .price",
+              "html": "<span class=\"price\">$5.25</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #c9a66b, background color: #ffffff, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "div[data-price=\"5.25\"]",
+              "html": "<div class=\"add-btn\" data-name=\"Espresso éclair\" data-price=\"5.25\">Add to order</div>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 10.5pt (14px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "span[data-allergens=\"Wheat, milk, egg, coffee.\"]",
+              "html": "<span class=\"allergen-link\" data-name=\"Espresso éclair\" data-allergens=\"Wheat, milk, egg, coffee.\">Allergens</span>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 3.36 (foreground color: #8c8c8c, background color: #ffffff, font size: 9.8pt (13px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".wrap > p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".card.product[data-category=\"bread\"]:nth-child(1) > .body > h4",
+              "html": "<h4>Country sourdough</h4>",
+              "summary": "Fix any of the following:   Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"sourdough.svg\"]",
+              "html": "<img src=\"img/sourdough.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"rye.svg\"]",
+              "html": "<img src=\"img/rye.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            },
+            {
+              "target": "img[src$=\"cinnamon.svg\"]",
+              "html": "<img src=\"img/cinnamon.svg\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "body > .wrap",
+              "html": "<div class=\"wrap\">",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".wrap > p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "tabindex",
+          "impact": "serious",
+          "help": "Elements should not have tabindex greater than zero",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "input",
+              "html": "<input class=\"search\" type=\"text\" placeholder=\"Search the menu\" tabindex=\"1\">",
+              "summary": "Fix any of the following:   Element has a tabindex greater than 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page": "order.html",
+      "viewport": "mobile",
+      "violations": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "help": "Buttons must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".burger",
+              "html": "<button class=\"burger\" aria-expanded=\"false\"><span></span><span></span><span></span></button>",
+              "summary": "Fix any of the following:   Element does not have inner text that is visible to screen readers   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "nodes": [
+            {
+              "target": ".muted",
+              "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.2 (foreground color: #b0a898, background color: #fbf7f0, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": ".btn",
+              "html": "<button class=\"btn\" type=\"submit\">Place order</button>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 1.68 (foreground color: #ffffff, background color: #e8c27a, font size: 11.3pt (15px), font weight: bold). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": "p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Element has insufficient color contrast of 2.29 (foreground color: #a69f92, background color: #f6efe4, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "heading-order",
+          "impact": "moderate",
+          "help": "Heading levels should only increase by one",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "h3",
+              "html": "<h3>Your order</h3>",
+              "summary": "Fix any of the following:   Heading order invalid"
+            }
+          ]
+        },
+        {
+          "id": "image-alt",
+          "impact": "critical",
+          "help": "Images must have alternative text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag111"
+          ],
+          "nodes": [
+            {
+              "target": "img[src$=\"logo.svg\"]",
+              "html": "<img src=\"img/logo.svg\" width=\"160\" height=\"48\">",
+              "summary": "Fix any of the following:   Element does not have an alt attribute   aria-label attribute does not exist or is empty"
+            }
+          ]
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "help": "Form elements must have labels",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "#name",
+              "html": "<input id=\"name\" name=\"name\" type=\"text\">",
+              "summary": "Fix any of the following:   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>"
+            }
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": "html",
+              "html": "<html lang=\"en\">",
+              "summary": "Fix all of the following:   Document does not have a main landmark"
+            }
+          ]
+        },
+        {
+          "id": "link-name",
+          "impact": "serious",
+          "help": "Links must have discernible text",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag244",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"instagram.com/\"]",
+              "html": "<a href=\"https://instagram.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\" fill=\"none\" stroke=\"#2f4a3a\" st",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            },
+            {
+              "target": "a[href$=\"facebook.com/\"]",
+              "html": "<a href=\"https://facebook.com/\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\"><path d=\"M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z\" fill=\"#2f4a3a\"><",
+              "summary": "Fix all of the following:   Element is in tab order and does not have accessible text "
+            }
+          ]
+        },
+        {
+          "id": "meta-viewport",
+          "impact": "moderate",
+          "help": "Zooming and scaling must not be disabled",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2aa",
+            "wcag144"
+          ],
+          "nodes": [
+            {
+              "target": "meta[name=\"viewport\"]",
+              "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "summary": "Fix any of the following:   maximum-scale=1 on <meta> tag disables zooming on mobile devices"
+            }
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=axeAPI",
+          "wcag": false,
+          "tags": [
+            "best-practice"
+          ],
+          "nodes": [
+            {
+              "target": ".wrap > a[href=\"index.html\"]",
+              "html": "<a href=\"index.html\"><img src=\"img/logo.svg\" width=\"160\" height=\"48\"></a>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h1",
+              "html": "<h1>Order ahead</h1>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".muted",
+              "html": "<p class=\"muted\">Order by 6pm for pickup the next day. Fields marked <span class=\"req\">*</span> are required.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "h3",
+              "html": "<h3>Your order</h3>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "#order-summary",
+              "html": "<ul id=\"order-summary\"><li>Your order is empty.</li></ul>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(1)",
+              "html": "<div class=\"form-row\"><label>Full name <span class=\"req\">*</span></label><input id=\"name\" name=\"name\" type=\"text\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(2)",
+              "html": "<div class=\"form-row\"><input id=\"email\" name=\"email\" type=\"email\" placeholder=\"Email *\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(3)",
+              "html": "<div class=\"form-row\"><input id=\"phone\" name=\"phone\" type=\"tel\" placeholder=\"Phone *\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(4)",
+              "html": "<div class=\"form-row\"><label for=\"pickup_date\">Pickup date <span class=\"req\">*</span></label><input id=\"pickup_date\" name=\"pickup_date\" type=\"date\"></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(5) > label",
+              "html": "<label>Pickup time <span class=\"req\">*</span></label>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".selected",
+              "html": "<div class=\"selected\">Choose a time</div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(6)",
+              "html": "<div class=\"form-row\">\n        <select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>\n      </div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": ".form-row:nth-child(7)",
+              "html": "<div class=\"form-row\"><label for=\"notes\">Notes for the baker</label><textarea id=\"notes\" name=\"notes\" rows=\"3\"></textarea></div>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(1)",
+              "html": "<p>Harbor &amp; Pine Bakery · 14 Wharf Street, Port Alder · Open Tue–Sun, 7am–3pm</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            },
+            {
+              "target": "p:nth-child(3)",
+              "html": "<p>© 2026 Harbor &amp; Pine Bakery. <a href=\"#\">Click here</a> for our privacy policy.</p>",
+              "summary": "Fix any of the following:   Some page content is not contained by landmarks"
+            }
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=axeAPI",
+          "wcag": true,
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "nodes": [
+            {
+              "target": "select",
+              "html": "<select name=\"location\"><option>Wharf Street (main)</option><option>Market Hall stall (Sat only)</option></select>",
+              "summary": "Fix any of the following:   Element does not have an implicit (wrapped) <label>   Element does not have an explicit <label>"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

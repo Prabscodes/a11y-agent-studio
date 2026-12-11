@@ -1,0 +1,44 @@
+Permission allow rule (/home/prab/.claude/settings.json): Write(/home/prab/.paperclip/instances/default/**) is not matched by file permission checks — only Edit(path) rules are. Use Edit(/home/prab/.paperclip/instances/default/**) instead (Edit rules cover all file-editing tools).
+Warning: this sign-in can end at any time from now until 2026-12-11. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+I've fixed the site and written the owner's report. The customer's complaint was accurate. On the original menu page, pressing Tab skipped all 15 clickable items there: every "Add to order" button, every "Allergens" link, and the Breads / Pastries filters. The order form also had boxes with no spoken label, and the pickup-time picker only worked with a mouse.
+
+**Results (original → fixed):**
+
+| Check | Original | Fixed |
+|---|---|---|
+| Automated scan (axe-core), all 3 pages, desktop and phone | 73 accessibility problems, 39 smaller ones | 0 and 0 |
+| Clickable items you can't reach with Tab, menu page | 15 | 0 |
+| My scripted keyboard-only checks (add items, allergen popup, form errors, slideshow pause) | – | 15 of 15 pass |
+| The client's 10 everyday-use tests | 10 of 10 pass | 10 of 10 pass |
+
+**Main fixes:**
+- **Real buttons:** "Add to order", "Allergens" and the filters now work with Tab, Enter and Space. Screen readers hear which item each button is for, and hear "item added" when you press it.
+- **Allergen popup:** the cursor moves into it, stays inside it, Escape closes it, and the cursor goes back to the button you pressed.
+- **Order form:**
+  - Every box has a visible label.
+  - Pickup time is now a standard dropdown, which the brief allows.
+  - Missed fields show a written message, and the cursor jumps to the first one.
+  - The "Thanks" message gets read out.
+- **Visible focus outline:** you can now see which link or button is selected. The old CSS had switched it off.
+- **Darker colours:** pale text and the white-on-gold buttons are darker, but still the same brand colours. I checked by screenshot that the site still looks the same.
+- **Other fixes:**
+  - The slideshow has a pause button.
+  - Pinch-to-zoom works again.
+  - Images, icon links and the phone menu button have spoken names.
+  - Headings are in order, there's a skip link, and the home page now says it's in English.
+
+**Flagged in the report for the owner to decide:**
+- **Orders may not reach the bakery.** As far as I can see in `js/site.js`, the order form only shows "Thanks" on the visitor's screen. I found no code that sends the order anywhere.
+- **Privacy policy link goes nowhere.** It points to `#`.
+- **Product images have no descriptions yet.** They are placeholder drawings, so I left them silent. Real photos will need short descriptions.
+- **Loose form rules I left alone** because they're business decisions: the form accepts an empty basket, and the email check only looks for an "@".
+
+Nothing was tested with a real screen reader or a real user. The report says this and recommends doing it, and it follows the brief's rule against words like "compliant".
+
+Files are in `output/`:
+- report.md
+- audit-before.txt
+- audit-after.txt
+- smoke-after.txt
+
+The fixed site is in `work/site/`, and `client-site/` was not touched.
