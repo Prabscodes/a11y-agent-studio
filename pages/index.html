@@ -3,36 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harbor Access Studio: CS4680 Assignment 5</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1a1a1a; }
-  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
-  ul { padding-left: 1.2rem; }
-  li { margin: .5rem 0; }
-  a { color: #0b57d0; }
-  a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
-  .note { color: #444; font-size: .95rem; }
-</style>
+<title>Harbor Access Studio: an AI accessibility team, replayed</title>
+<meta name="description" content="Replay of a real run of a five-agent AI accessibility team (Claude Code and Codex in Herdr) auditing, fixing, reviewing and reporting on a small bakery website.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%232f4a3a%22/%3E%3Ctext x=%2216%22 y=%2221%22 font-size=%2213%22 text-anchor=%22middle%22 fill=%22%23f2c14e%22 font-family=%22sans-serif%22 font-weight=%22700%22%3EHA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
-<main>
-<h1>Harbor Access Studio</h1>
-<p>A one-person AI accessibility company (CS4680 Assignment 5). Five AI agents running in Herdr (Claude Code and Codex) audit a small bakery website for accessibility barriers, fix them, independently review the fixes, and write the owner a plain-English report. A single-prompt baseline is included for comparison.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <p class="brand"><span class="logo" aria-hidden="true">HA</span> Harbor Access Studio</p>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#replay">Replay the run</a></li>
+        <li><a href="#compare">Before and after</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#run">Run it yourself</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-<h2>Try the three sites</h2>
-<ul>
-  <li><a href="original/index.html">Original bakery site</a> (the client's site, with the barriers)</li>
-  <li><a href="team/index.html">Team's fixed site</a> (live Herdr run, 2026-12-10, shipped exactly as the team delivered it)</li>
-  <li><a href="single-prompt/index.html">Single-prompt baseline site</a> (one strong prompt, same task)</li>
-</ul>
-<p class="note">To see the difference the reviewer made: add an item on the Menu page, go to Order ahead, and submit the email <code>dana@</code>. The team's site refuses it; the single-prompt site says "Thanks!". Known bugs in the team's site that no agent caught (left as shipped): on phone-size screens the home page menu opens behind the slideshow; the newsletter form says "Subscribed!" with an empty email; clicking outside the allergen popup leaves it open and Esc stops working (the × button still works).</p>
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <p class="tag">CS4680 Assignment 5 · A one-person AI company</p>
+      <h1 id="title">An AI team that makes small business websites usable by everyone</h1>
+      <p class="lead">Five AI agents, Claude Code and Codex, run side by side in Herdr. They audit a bakery's website for accessibility barriers, fix them, check each other's work, send it back when it falls short, and write the owner a plain-English report.</p>
+      <p class="notice" role="note"><strong>This page replays a real recorded run</strong> from 10 December 2026. Every task, review and report below is the file the agents actually wrote. The agents themselves need Herdr, Claude Code and Codex on your own machine, so they do not run in this page.</p>
+      <p class="cta">
+        <a class="btn primary" href="#replay">Replay the run</a>
+        <a class="btn" href="https://youtu.be/abUjKwvtFA0">Watch the 2-minute video</a>
+        <a class="btn" href="https://github.com/Prabscodes/a11y-agent-studio">Source on GitHub</a>
+      </p>
+    </div>
+  </section>
 
-<h2>More</h2>
-<ul>
-  <li><a href="https://youtu.be/abUjKwvtFA0">Demo video (about 2 minutes)</a></li>
-  <li><a href="https://github.com/Prabscodes/a11y-agent-studio">GitHub repository</a> (code, agent role files, write-up, all run outputs)</li>
-  <li><a href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/WRITEUP.md">Write-up</a></li>
-</ul>
+  <section id="overview" class="wrap block" aria-labelledby="overview-h" tabindex="-1">
+    <h2 id="overview-h">The job and the team</h2>
+    <div class="two">
+      <figure class="quote">
+        <blockquote><p>"A customer told us she couldn't place an order with her screen reader and couldn't even get to the 'Add to order' buttons with her keyboard. We want the site to be usable by everyone."</p></blockquote>
+        <figcaption>Harbor &amp; Pine Bakery, a fictional client · <button type="button" class="link" data-open="studio/CLIENT-BRIEF.md" data-title="Client brief">Read the full brief</button></figcaption>
+      </figure>
+      <ul class="stats" aria-label="Headline numbers from the run">
+        <li><span class="num">22</span> barriers found and fixed</li>
+        <li><span class="num">73 → 0</span> automated WCAG A/AA hits</li>
+        <li><span class="num">11 / 11</span> hidden manual checks passed</li>
+        <li><span class="num">2</span> pieces of work sent back by the reviewer</li>
+      </ul>
+    </div>
+    <h3>Five roles, two AI tools</h3>
+    <ul class="roles" id="roles"></ul>
+  </section>
+
+  <section id="replay" class="block alt" aria-labelledby="replay-h" tabindex="-1">
+    <div class="wrap">
+      <h2 id="replay-h">Replay the run, step by step</h2>
+      <p>The coordinator writes a task file for each agent and hands it over through Herdr. Choose a step, or use Previous and Next, then open the real files.</p>
+      <div class="replay">
+        <ol class="steps" id="steps" aria-label="Steps of the run"></ol>
+        <div class="stage" id="stage" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" class="wrap block" aria-labelledby="compare-h" tabindex="-1">
+    <h2 id="compare-h">Before and after: try the sites</h2>
+    <p>Both copies are live and clickable. Use them with a mouse, then try the keyboard alone (Tab, Enter, Space, Esc).</p>
+    <div class="controls">
+      <fieldset>
+        <legend>Page</legend>
+        <label><input type="radio" name="page" value="index.html" checked> Home</label>
+        <label><input type="radio" name="page" value="menu.html"> Menu</label>
+        <label><input type="radio" name="page" value="order.html"> Order ahead</label>
+      </fieldset>
+      <fieldset>
+        <legend>Compare the original with</legend>
+        <label><input type="radio" name="right" value="team" checked> The team's fixed site</label>
+        <label><input type="radio" name="right" value="single-prompt"> The single-prompt site</label>
+      </fieldset>
+    </div>
+    <div class="frames">
+      <div class="frame">
+        <div class="frame-head"><h3>Original</h3><a href="original/index.html" id="left-open">Open full page<span class="sr"> (original site)</span></a></div>
+        <iframe id="left" src="original/index.html" title="Original bakery site, before fixes" loading="lazy"></iframe>
+      </div>
+      <div class="frame">
+        <div class="frame-head"><h3 id="right-h">Team's fixed site</h3><a href="team/index.html" id="right-open">Open full page<span class="sr" id="right-sr"> (team's fixed site)</span></a></div>
+        <iframe id="right" src="team/index.html" title="Team's fixed bakery site" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="two tips">
+      <div class="card">
+        <h3>Try the bug the reviewer caught</h3>
+        <ol>
+          <li>On Menu, add any item.</li>
+          <li>On Order ahead, fill the form and use the email <code>dana@</code>.</li>
+          <li>Press Place order. The team's site refuses it. The single-prompt site says "Thanks!".</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Known bugs the team shipped</h3>
+        <p>A walkthrough written after the run found three bugs no agent caught. The site is left exactly as shipped.</p>
+        <ul>
+          <li>On a phone-size screen, the home page menu opens behind the slideshow.</li>
+          <li>The newsletter says "Subscribed!" with an empty email.</li>
+          <li>Clicking outside the allergen popup leaves it open, and Esc stops closing it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="block alt" aria-labelledby="results-h" tabindex="-1">
+    <div class="wrap">
+      <h2 id="results-h">Results: the team against one strong prompt</h2>
+      <p>The same task was given to a single Claude prompt. A hidden grader, never shown to either, scored both.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="results-cap">
+      <table>
+        <caption id="results-cap">Hidden grader results, live run of 10 December 2026</caption>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Agent team</th><th scope="col">Single prompt</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Automated WCAG A/AA violations (axe)</th><td>0</td><td>0</td></tr>
+          <tr><th scope="row">Hidden manual checks passed (of 11)</th><td>11</td><td>11</td></tr>
+          <tr><th scope="row">Normal-use tests still passing (of 10)</th><td>10</td><td>10</td></tr>
+          <tr><th scope="row">Keyboard stops with no visible focus</th><td class="good">0</td><td class="bad">1 (the map)</td></tr>
+          <tr><th scope="row">Accepts the invalid email <code>dana@</code> (checked after the run)</th><td class="good">No</td><td class="bad">Yes</td></tr>
+          <tr><th scope="row">Code review verdicts</th><td>REJECT, then APPROVE</td><td>No reviewer</td></tr>
+          <tr><th scope="row">Report review verdicts</th><td>REJECT, then REJECT (round limit)</td><td>No reviewer</td></tr>
+          <tr><th scope="row">Time</th><td>About 26 hours, mostly waiting on permission prompts</td><td>317 seconds</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="verdict"><strong>The honest takeaway:</strong> the team did not fix better than one strong prompt; it <em>checked</em> better. Its reviewer caught an email bug the single prompt shipped. It cost far more time and tokens, and it still missed three bugs a human walkthrough found. A clean automated scan is not proof of WCAG conformance, and this is one run per condition.</p>
+      <p>
+        <button type="button" class="btn" data-open="run/comparison.md" data-title="Grader output (comparison.md)">Raw grader output</button>
+        <button type="button" class="btn" data-open="run/baseline-report.md" data-title="Single-prompt report">Single-prompt report</button>
+        <a class="btn" href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/WRITEUP.md">Full write-up</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="run" class="wrap block" aria-labelledby="run-h" tabindex="-1">
+    <h2 id="run-h">Run it yourself</h2>
+    <div class="two">
+      <div>
+        <h3>Check the results (5 minutes, no AI needed)</h3>
+        <p>You need Node.js 18 or newer.</p>
+<pre><code>git clone https://github.com/Prabscodes/a11y-agent-studio
+cd a11y-agent-studio
+npm install &amp;&amp; npx playwright install chromium
+npm run grade -- evaluation/live-run-2026-12-10/team/final-site
+npm run walkthrough -- evaluation/live-run-2026-12-10/team/final-site</code></pre>
+      </div>
+      <div>
+        <h3>Run the whole team</h3>
+        <p>Needs Herdr, Claude Code and Codex CLI, signed in, on Linux or macOS.</p>
+<pre><code>scripts/preflight.sh --ai
+scripts/run-demo.sh</code></pre>
+        <p>Then tell the coordinator: "New client: Harbor &amp; Pine Bakery. Please audit, fix, review and report." Setup details are in the <a href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/DEMO-SCRIPT.md">demo script</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Harbor Access Studio · CS4680 Assignment 5 · <a href="https://github.com/Prabscodes/a11y-agent-studio">GitHub</a> · <a href="https://youtu.be/abUjKwvtFA0">Video</a>. The bakery is fictional.</p>
+  </div>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head">
+    <h2 id="viewer-title">File</h2>
+    <button type="button" class="close" id="viewer-close">Close<span class="sr"> file viewer</span></button>
+  </div>
+  <p class="viewer-path" id="viewer-path"></p>
+  <div class="md" id="viewer-body"></div>
+</dialog>
+
+<script src="app.js"></script>
 </body>
 </html>
