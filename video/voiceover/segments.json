@@ -9,7 +9,7 @@
   "id": "s02_problem",
   "start": 8.61,
   "dur": 11.92,
-  "text": "My client is a bakery. Its Add to order buttons are clickable boxes, not real buttons, so Tab skips them. An automated checker called axe flagged seventy-three issues."
+  "text": "My bakery client's custom-built site uses clickable boxes, not real buttons, for Add to order, so the keyboard skips them. A checker called axe flagged seventy-three issues."
  },
  {
   "id": "s03_team",
