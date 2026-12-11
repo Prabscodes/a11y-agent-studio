@@ -8,18 +8,18 @@
  {
   "id": "s02_problem",
   "start": 8.5,
-  "dur": 8.5,
-  "text": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so Tab skips Add to order."
+  "dur": 9.5,
+  "text": "My client's a bakery. Its custom site uses clickable boxes instead of real buttons, so pressing Tab skips right past Add to order."
  },
  {
   "id": "s03_team",
-  "start": 17,
-  "dur": 13,
-  "text": "Full audits are pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out jobs accordingly: audit, fix, review and report."
+  "start": 18,
+  "dur": 13.5,
+  "text": "Full audits cost more than most small shops can pay, so my whole staff is AI agents. I only talk to the coordinator, and it hands out jobs: audit, fix, review and report."
  },
  {
   "id": "s04_herdr",
-  "start": 30,
+  "start": 31.5,
   "dur": 11,
   "text": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
   "caption": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
@@ -27,25 +27,25 @@
  },
  {
   "id": "s05_audit",
-  "start": 41,
-  "dur": 8.5,
-  "text": "Firstly, the auditor ran the axe scanner, which flagged seventy-three issues, then checked by hand and found twenty-two real barriers."
+  "start": 42.5,
+  "dur": 10,
+  "text": "First, the auditor runs axe, an automated scanner, and gets seventy-three hits. Then it checks by hand and narrows it to twenty-two real barriers."
  },
  {
   "id": "s05b_roles",
-  "start": 49.5,
+  "start": 52.5,
   "dur": 10,
-  "text": "Each agent has a role file with its job, inputs, outputs and quality bar. The reviewer's says, assume every fix is incomplete until proven."
+  "text": "Each agent's role file sets its job, inputs, outputs and quality bar. The reviewer's one says: assume every fix is broken until it's proven."
  },
  {
   "id": "s06_reject",
-  "start": 59.5,
-  "dur": 11.5,
+  "start": 62.5,
+  "dur": 10,
   "text": "The reviewer's a different model, so no one grades their own work. It caught the form accepting a half-typed email, and sent it back."
  },
  {
   "id": "s07_report",
-  "start": 71,
+  "start": 72.5,
   "dur": 10.5,
   "text": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
   "caption": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
@@ -53,26 +53,26 @@
  },
  {
   "id": "s08_grader",
-  "start": 81.5,
-  "dur": 13.5,
-  "text": "Against a solo AI with the same request, both passed eleven hidden tests. But the solo AI still took the broken email, and lost keyboard focus on the map."
+  "start": 83,
+  "dur": 12.5,
+  "text": "Then I gave the same job to a single AI. Both passed eleven hidden tests, but the solo one still accepted that broken email, and lost keyboard focus on the map."
  },
  {
   "id": "s09_verdict",
-  "start": 95,
+  "start": 95.5,
   "dur": 8,
-  "text": "So from the evidence, it doesn't fix better, it checks better, and catches mistakes before the client sees them."
+  "text": "So the team doesn't fix better. It checks better, and it catches mistakes before the client ever sees them."
  },
  {
   "id": "s10_after",
-  "start": 103,
-  "dur": 8.5,
+  "start": 103.5,
+  "dur": 7.5,
   "text": "Now a keyboard user can add bread, fill in the form, and place the order, no mouse needed."
  },
  {
   "id": "s11_close",
-  "start": 111.5,
-  "dur": 8,
-  "text": "An honest limit: tests can check accessibility, not prove it. Real users still have to try it."
+  "start": 111,
+  "dur": 8.5,
+  "text": "One honest limit: tests can check for accessibility, but they can't prove it. Real people still need to try it."
  }
 ]
