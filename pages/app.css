@@ -84,7 +84,6 @@ h3 { font-size: 1.2rem; margin: 1.5rem 0 .6rem; }
 .step[aria-current] .badge.APPROVE, .step[aria-current] .badge.REJECT { background: #fff; }
 .files { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .file { font: inherit; font-size: .95rem; background: var(--alt); border: 1px solid var(--line); border-radius: 8px; padding: .45rem .8rem; cursor: pointer; color: var(--green-d); }
-.file::before { content: "📄 "; }
 .file:hover { border-color: var(--green); }
 .stage-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
 
