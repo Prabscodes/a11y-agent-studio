@@ -3,66 +3,66 @@
   "id": "s01_title",
   "start": 0,
   "dur": 8.61,
-  "text": "This is Harbor Access Studio: a one-person accessibility company, where I'm the boss and the staff are AI agents."
+  "text": "This is Harbor Access Studio. It's a one-person company. I'm the boss, and all my staff are AI agents."
  },
  {
   "id": "s02_problem",
   "start": 8.61,
   "dur": 11.92,
-  "text": "My client is a small bakery. A customer couldn't order with her keyboard. Pressing Tab skips every Add to order button, and the scanner reports seventy-three violations."
+  "text": "My client is a small bakery. A customer couldn't order using her keyboard. Tab skips every Add to order button, and the scanner flags seventy-three problems."
  },
  {
   "id": "s03_team",
   "start": 20.53,
   "dur": 14.09,
-  "text": "I only talk to the coordinator. It writes a task file for each role and hands it off: a Codex auditor and reviewer, and a Claude Code fixer and report writer. Each role has its own instruction file."
+  "text": "I only talk to the coordinator. It writes a task for each role and hands it off. Codex does the audit and the review. Claude Code does the fixes and the report."
  },
  {
   "id": "s04_herdr",
   "start": 34.62,
   "dur": 8,
-  "text": "One command starts the whole team in Herdr, each agent in its own terminal."
+  "text": "I type one command, and the whole team starts up in Herdr, each agent in its own window."
  },
  {
   "id": "s05_audit",
   "start": 42.62,
   "dur": 8.37,
-  "text": "In the dress rehearsal, the auditor found nineteen barriers, each with evidence, including problems no scanner can see."
+  "text": "In my practice run, the auditor found nineteen problems, with proof for each one, including some a scanner can't catch."
  },
  {
   "id": "s06_reject",
   "start": 50.99,
   "dur": 12.79,
-  "text": "The fixer cleared every scanner error. But the reviewer tabbed through the page and rejected it: the map took keyboard focus with no visible outline. Round two fixed it, and it was approved."
+  "text": "The fixer cleared every scanner error. But the reviewer tabbed through the page and sent it back, because the map grabbed focus with no outline. The second round fixed it."
  },
  {
   "id": "s07_report",
   "start": 63.78,
   "dur": 10.7,
-  "text": "The reviewer also fact-checked the client report, and rejected a claim about screen readers, because nobody had tested with one. The report was corrected."
+  "text": "The reviewer also fact-checked the client report. It claimed the site works with screen readers, but nobody had tested that, so it got fixed."
  },
  {
   "id": "s08_grader",
   "start": 74.48,
   "dur": 15.35,
-  "text": "A hidden grader, which no agent saw, then compared the team with a single prompt to one AI. Both cleared the scanner. One single prompt shipped a broken pause button, and every single prompt left the invisible focus stop."
+  "text": "Then a hidden grader compared the team with just one AI and one prompt. Both passed the scanner. But one solo run broke the pause button, and every solo run missed that hidden focus problem."
  },
  {
   "id": "s09_verdict",
   "start": 89.83,
   "dur": 10.42,
-  "text": "So the team's value is verification, not raw fixing. It caught real mistakes, even its own overclaim, but took three to five times longer."
+  "text": "So the team's real value is checking, not fixing faster. It caught real mistakes, even its own, but took three to five times longer."
  },
  {
   "id": "s10_after",
   "start": 100.25,
   "dur": 7,
-  "text": "Now keyboard users can reach every control and place an order."
+  "text": "Now keyboard users can reach every button and actually place an order."
  },
  {
   "id": "s11_close",
   "start": 107.25,
   "dur": 6.24,
-  "text": "No compliance claims. Next, the same pipeline could offer security hardening."
+  "text": "No compliance promises. Next up, I could offer security checks too."
  }
 ]

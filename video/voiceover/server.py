@@ -8,7 +8,7 @@ Takes are saved in video/voiceover/takes/<segment>.webm (re-recording replaces t
 "Build video" writes video/voiceover/demo-my-voice.mp4: the same picture and captions, with your
 takes in place of the AI voice. Segments you have not recorded keep the AI voice. Needs ffmpeg.
 """
-import json, subprocess, sys
+import json, subprocess, sys, textwrap
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -17,6 +17,26 @@ VIDEO = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE.parent / "dem
 TAKES = HERE / "takes"
 OUT = HERE / "demo-my-voice.mp4"
 SEGS = json.loads((HERE / "segments.json").read_text())
+
+
+FONT = next((f for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"] if Path(f).exists()), None) or \
+    subprocess.run(["fc-match", "-f", "%{file}", "sans"], capture_output=True, text=True).stdout
+
+
+def captions():
+    """Cover the old burned-in caption bar and write the new spoken line, so captions match the voice."""
+    d = HERE / ".captions"; d.mkdir(exist_ok=True)
+    f = ["drawbox=x=0:y=ih-98:w=iw:h=98:color=0x262626:t=fill"]
+    for s in SEGS:
+        size, lines = 25, textwrap.wrap(s["text"], 78)
+        if len(lines) > 2:
+            size, lines = 21, textwrap.wrap(s["text"], 98)
+        on = f"enable='between(t,{s['start']},{s['start'] + s['dur']})'"
+        for j, line in enumerate(lines):
+            tf = d / f"{s['id']}-{j}.txt"; tf.write_text(line)
+            y = f"h-{62 if len(lines) == 1 else 80 - 34 * j}"
+            f.append(f"drawtext=fontfile={FONT}:textfile={tf}:fontcolor=white:fontsize={size}:x=(w-tw)/2:y={y}:{on}")
+    return ",".join(f)
 
 
 def build():
@@ -33,8 +53,9 @@ def build():
             parts.append(f"[0:a]atrim={s['start']}:{s['start'] + s['dur']},asetpts=PTS-STARTPTS,"
                          f"aresample=48000,aformat=channel_layouts=stereo[a{i}]")
     graph = ";".join(parts) + ";" + "".join(f"[a{i}]" for i in range(len(SEGS))) + f"concat=n={len(SEGS)}:v=0:a=1[a]"
-    cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", graph,
-           "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(OUT)]
+    graph += ";[0:v]" + captions() + "[v]"
+    cmd = ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", graph, "-map", "[v]", "-map", "[a]",
+           "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "aac", "-b:a", "160k", "-shortest", str(OUT)]
     r = subprocess.run(cmd, capture_output=True, text=True)
     return r.returncode == 0, r.stderr[-2000:]
 
