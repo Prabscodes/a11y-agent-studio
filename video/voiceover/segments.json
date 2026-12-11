@@ -3,72 +3,96 @@
   "id": "s01_title",
   "start": 0,
   "dur": 8.5,
-  "text": "Some people use only a keyboard, or a screen reader that reads aloud. Many small shop sites lock them out."
+  "text": "Some people use only a keyboard, or a screen reader that reads aloud. Many small shop sites lock them out.",
+  "caption": "Some users can only use a keyboard or a screen reader, and many small shops unknowingly tend to usually lock them out.",
+  "caption_take": "6f1c6b479904a0de51fd0f7ba5bbb04ac4d9f62d"
  },
  {
   "id": "s02_problem",
   "start": 8.5,
   "dur": 11,
-  "text": "My bakery client's custom-built site uses clickable boxes, not real buttons, for Add to order, so the keyboard skips them. The axe checker flagged seventy-three issues."
+  "text": "My bakery client's custom-built site uses clickable boxes, not real buttons, for Add to order, so the keyboard skips them. The axe checker flagged seventy-three issues.",
+  "caption": "Let's assume a bakery has a site that uses clickable boxes instead of real buttons for add to order, so the Tab button completely skips them.",
+  "caption_take": "75405fad728a2b5a4fbd64d22de649a33065975b"
  },
  {
   "id": "s03_team",
   "start": 19.5,
   "dur": 13,
-  "text": "Full audits are too pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out the jobs: audit, fix, review, report."
+  "text": "Full audits are too pricey for most small shops, so my staff are AI agents. I only brief the coordinator, and it hands out the jobs: audit, fix, review, report.",
+  "caption": "Full audits are often too pricey for most small shops. My staff are AI agents. I only brief the coordinator, and it hands out jobs accordingly to audit, fix, review, and report.",
+  "caption_take": "36bf402542f811f29535a81777669287032c5042"
  },
  {
   "id": "s04_herdr",
   "start": 32.5,
   "dur": 11,
-  "text": "Here's the live run. One command opens Codex and Claude Code agents, each in its own terminal. The coordinator writes each one a task file."
+  "text": "Here's the live run. One command opens Codex and Claude Code agents, each in its own terminal. The coordinator writes each one a task file.",
+  "caption": "Here's a live run. One command opens Codex and Claude Code agents, each in their own terminal, and the coordinator writes each one a task file.",
+  "caption_take": "25c5c415bbd88ee90286cbed3ce2605577a9af5a"
  },
  {
   "id": "s05_audit",
   "start": 43.5,
   "dur": 5.5,
-  "text": "First, the auditor found twenty-two barriers, each with evidence."
+  "text": "First, the auditor found twenty-two barriers, each with evidence.",
+  "caption": "Firstly, the auditor found 22 barriers, each with evidence.",
+  "caption_take": "a561622b8045bdba01ad6e4ea2e76ed92910a003"
  },
  {
   "id": "s05b_roles",
   "start": 49,
   "dur": 10,
-  "text": "Each agent follows a role file: its job, inputs, outputs and quality bar. The reviewer's says: assume every fix is incomplete until proven."
+  "text": "Each agent follows a role file: its job, inputs, outputs and quality bar. The reviewer's says: assume every fix is incomplete until proven.",
+  "caption": "Each agent follows a role file. It's got its own job, input, outputs, and quality bar. The reviewer says, assume every fix is incomplete until proven.",
+  "caption_take": "2a2525d3887d1b3be09736ecbb4cbc843cb5470e"
  },
  {
   "id": "s06_reject",
   "start": 59,
   "dur": 11.5,
-  "text": "The reviewer is a different AI. It found the order form still took an email with nothing after the at sign, and sent it back."
+  "text": "The reviewer is a different AI. It found the order form still took an email with nothing after the at sign, and sent it back.",
+  "caption": "The reviewer agent is a different model, so the model doesn't correct its own behavior. It found the order form still took an email with nothing after the at sign and sent it back.",
+  "caption_take": "9f0a23f91322079f8c1664bcafe7fe386f8237a3"
  },
  {
   "id": "s07_report",
   "start": 70.5,
   "dur": 10.5,
-  "text": "It also checks the client report against what was tested. It caught untested screen reader claims, then flagged two small fixes for me."
+  "text": "It also checks the client report against what was tested. It caught untested screen reader claims, then flagged two small fixes for me.",
+  "caption": "It also checks the client report against what was tested. It caught an untested screen reader claim, then flagged two small fixes for me.",
+  "caption_take": "fc467b4eb156f4aea2c2958bdec2eed14ff92ea4"
  },
  {
   "id": "s08_grader",
   "start": 81,
   "dur": 12.5,
-  "text": "I compared it with one AI and a single prompt, using eleven tests no agent saw. Both passed. The solo AI left one spot where keyboard focus goes invisible."
+  "text": "I compared it with one AI and a single prompt, using eleven tests no agent saw. Both passed. The solo AI left one spot where keyboard focus goes invisible.",
+  "caption": "I compared it with a solo AI with the same prompt, using 11 tests that were withheld from both models. Both passed, but the solo AI left one spot where keyboard focus goes...",
+  "caption_take": "47d1b4538126221e1ff46f3cb55acd2672a280b8"
  },
  {
   "id": "s09_verdict",
   "start": 93.5,
   "dur": 8.5,
-  "text": "So the team doesn't fix better. It checks better, and catches mistakes before the client sees them."
+  "text": "So the team doesn't fix better. It checks better, and catches mistakes before the client sees them.",
+  "caption": "So from evidence, the team doesn't fix better, but it checks better and catches mistakes before the client sees them.",
+  "caption_take": "4f9fe3f1a4f8cbf756f44bd3ad39054d3668ecb6"
  },
  {
   "id": "s10_after",
   "start": 102,
   "dur": 8.5,
-  "text": "Now a keyboard user can add bread, fill in the form, and place the order."
+  "text": "Now a keyboard user can add bread, fill in the form, and place the order.",
+  "caption": "Now a keyboard user can add bread, fill in the form, and place the order without a worry because the site has been checked to be capable of it.",
+  "caption_take": "5f94896de8569385d3db948c7525e576b4cf9a5e"
  },
  {
   "id": "s11_close",
   "start": 110.5,
   "dur": 8,
-  "text": "One honest limit: tests can't prove full accessibility. Real users still need to try it."
+  "text": "One honest limit: tests can't prove full accessibility. Real users still need to try it.",
+  "caption": "An honest limitation is that it can't prove full accessibility, can only check for it. The users still have to try it.",
+  "caption_take": "ccefd1031cfa8af69820cc8a99653220f4e61606"
  }
 ]

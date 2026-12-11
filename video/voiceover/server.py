@@ -8,7 +8,7 @@ Takes are saved in video/voiceover/takes/<segment>.webm (re-recording replaces t
 "Build video" writes video/voiceover/demo-my-voice.mp4: the same picture and captions, with your
 takes in place of the AI voice. Segments you have not recorded keep the AI voice. Needs ffmpeg.
 """
-import json, subprocess, sys, textwrap
+import hashlib, json, subprocess, sys, textwrap
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -23,14 +23,23 @@ FONT = next((f for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"] if P
     subprocess.run(["fc-match", "-f", "%{file}", "sans"], capture_output=True, text=True).stdout
 
 
+def caption_text(s):
+    """What was actually said, if a transcript exists for the current take; otherwise the script line."""
+    take = TAKES / f"{s['id']}.webm"
+    if s.get("caption") and take.exists() and hashlib.sha1(take.read_bytes()).hexdigest() == s.get("caption_take"):
+        return s["caption"]
+    return s["text"]
+
+
 def captions():
     """Cover the old burned-in caption bar and write the new spoken line, so captions match the voice."""
     d = HERE / ".captions"; d.mkdir(exist_ok=True)
     f = ["drawbox=x=0:y=ih-132:w=iw:h=132:color=0x262626:t=fill"]
     for s in SEGS:
-        size, lines = 25, textwrap.wrap(s["text"], 78)
+        text = caption_text(s)
+        size, lines = 25, textwrap.wrap(text, 78)
         if len(lines) > 2:
-            size, lines = 21, textwrap.wrap(s["text"], 98)
+            size, lines = 21, textwrap.wrap(text, 98)
         on = f"enable='between(t,{s['start']},{s['start'] + s['dur']})'"
         for j, line in enumerate(lines):
             tf = d / f"{s['id']}-{j}.txt"; tf.write_text(line)

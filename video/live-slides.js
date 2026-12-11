@@ -96,8 +96,8 @@ const OVERLAY = `(() => { const b=document.createElement('div'); b.id='kbd'; b.s
 
 (async () => {
   const clips = {};
-  // 1-3: reuse the title, problem and team segments of the earlier video (their old captions are covered later).
-  for (const [id, from] of [['s01_title', 0], ['s02_problem', 8.61], ['s03_team', 20.53]]) clips[id] = fit(BASE, ['-ss', String(from), '-t', String(S[id].dur + 0.5)], '', S[id]);
+  // 1-3: reuse the title, problem and team segments of the earlier video, with their old burned-in captions covered.
+  for (const [id, from] of [['s01_title', 0], ['s02_problem', 8.61], ['s03_team', 20.53]]) clips[id] = fit(BASE, ['-ss', String(from), '-t', String(S[id].dur + 0.5)], 'drawbox=x=0:y=ih-132:w=iw:h=132:color=0x262626:t=fill', S[id]);
   // 4: Herdr. 12 s of the start at 2x (command typed, panes open), then the coordinator pane up close writing and
   // dispatching a task file, 50 s at 10x. Recording times come from rec-start.epoch.
   const recStart = +fs.readFileSync(path.join(path.dirname(RAW), 'rec-start.epoch'), 'utf8');
@@ -138,7 +138,11 @@ const OVERLAY = `(() => { const b=document.createElement('div'); b.id='kbd'; b.s
   // Join in order, with a silent stereo track so the voice-over helper always finds audio.
   const list = path.join(TMP, 'list.txt'); fs.writeFileSync(list, SEGS.map(s => `file '${clips[s.id]}'`).join('\n'));
   ff(['-f', 'concat', '-safe', '0', '-i', list, '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-c:v', 'copy', '-c:a', 'aac', '-shortest', '-movflags', '+faststart', OUT]);
-  fs.writeFileSync(__dirname + '/voiceover/segments.json', JSON.stringify(SEGS, null, 1));
+  // Keep transcripts of existing takes (caption, caption_take) when the script is unchanged for that line.
+  const segFile = __dirname + '/voiceover/segments.json';
+  const prev = fs.existsSync(segFile) ? Object.fromEntries(JSON.parse(fs.readFileSync(segFile)).map(s => [s.id, s])) : {};
+  fs.writeFileSync(segFile, JSON.stringify(SEGS.map(s => prev[s.id] && prev[s.id].text === s.text && prev[s.id].caption
+    ? { ...s, caption: prev[s.id].caption, caption_take: prev[s.id].caption_take } : s), null, 1));
   fs.rmSync(TMP, { recursive: true, force: true });
   console.log(`Wrote ${OUT} (${t.toFixed(1)} s) and voiceover/segments.json`);
 })().catch(e => { console.error(e); process.exit(1); });
