@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Access Studio: CS4680 Assignment 5</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.55; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin: .5rem 0; }
+  a { color: #0b57d0; }
+  a:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+  .note { color: #444; font-size: .95rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Harbor Access Studio</h1>
+<p>A one-person AI accessibility company (CS4680 Assignment 5). Five AI agents running in Herdr (Claude Code and Codex) audit a small bakery website for accessibility barriers, fix them, independently review the fixes, and write the owner a plain-English report. A single-prompt baseline is included for comparison.</p>
+
+<h2>Try the three sites</h2>
+<ul>
+  <li><a href="original/index.html">Original bakery site</a> (the client's site, with the barriers)</li>
+  <li><a href="team/index.html">Team's fixed site</a> (live Herdr run, 2026-12-10, shipped exactly as the team delivered it)</li>
+  <li><a href="single-prompt/index.html">Single-prompt baseline site</a> (one strong prompt, same task)</li>
+</ul>
+<p class="note">To see the difference the reviewer made: add an item on the Menu page, go to Order ahead, and submit the email <code>dana@</code>. The team's site refuses it; the single-prompt site says "Thanks!". Known bugs in the team's site that no agent caught (left as shipped): on phone-size screens the home page menu opens behind the slideshow; the newsletter form says "Subscribed!" with an empty email; clicking outside the allergen popup leaves it open and Esc stops working (the × button still works).</p>
+
+<h2>More</h2>
+<ul>
+  <li><a href="https://youtu.be/abUjKwvtFA0">Demo video (about 2 minutes)</a></li>
+  <li><a href="https://github.com/Prabscodes/a11y-agent-studio">GitHub repository</a> (code, agent role files, write-up, all run outputs)</li>
+  <li><a href="https://github.com/Prabscodes/a11y-agent-studio/blob/main/docs/WRITEUP.md">Write-up</a></li>
+</ul>
+</main>
+</body>
+</html>
