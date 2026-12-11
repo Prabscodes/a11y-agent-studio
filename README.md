@@ -2,7 +2,7 @@
 
 CS4680 Assignment 5. I am the boss. A team of five AI agents running in **Herdr** (Claude Code and Codex) audits a small business website for accessibility barriers, fixes them, independently reviews the fixes (sending work back when they fall short), and writes the owner a plain-English report. The repo also includes a single-prompt baseline and a hidden grader to compare the two.
 
-- **Demo video (1–2 min):** VIDEO LINK GOES HERE
+- **Demo video (1–2 min):** [https://youtu.be/abUjKwvtFA0](https://youtu.be/abUjKwvtFA0) (unlisted YouTube)
 - **Write-up** (scenario, team design, review loop, comparison, prompt techniques, limitations): [`docs/WRITEUP.md`](docs/WRITEUP.md)
 - **Live Herdr run, all files:** [`evaluation/live-run-2026-12-10/`](evaluation/live-run-2026-12-10/) (settings and grader table in [`RUN-INFO.md`](evaluation/live-run-2026-12-10/RUN-INFO.md))
 - **How to run it:** [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) · **Results and grader:** [`evaluation/README.md`](evaluation/README.md)
