@@ -117,7 +117,33 @@ On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invis
 - The time and token figures were read from each agent session's own usage summary during the rehearsal. The raw session logs are not in the repo, so treat those two rows as approximate.
 - "Hidden" grader means hidden by instruction. `studio/AGENTS.md` tells every agent not to read `../evaluation/`, and Claude Code is also denied read access in `studio/.claude/settings.json`, but nothing technically stops a Codex agent from opening that folder, which also holds the reference fix and the rehearsal outputs. A stricter setup would run the agents from a copy of `studio/` outside the repo.
 - The rehearsal's single prompt was worded slightly differently from the coordinator's request (both wordings are in `evaluation/baseline-prompt.md`). The scripts now give both the same request sentence.
-- In the rehearsal every agent was a Claude model. Opus stood in for Codex as the reviewer, because Codex and Herdr were not available in my environment. The recorded demo uses real Codex inside Herdr, and its results will differ.
+- In the rehearsal every agent was a Claude model. Opus stood in for Codex as the reviewer, because Codex and Herdr were not available in my environment. The live run in section 5b uses real Codex inside Herdr.
+
+### 5b. The live run inside Herdr (2026-12-10)
+
+After the rehearsal I ran the real setup once on my own machine: `scripts/run-demo.sh` inside Herdr 0.9.5, with Codex (codex-cli 0.156.1, `CODEX_SANDBOX=danger-full-access`) as auditor and reviewer, Claude Code 2.1.341 as coordinator, fixer and reporter, and a Claude single prompt as the baseline. Everything it produced is in `evaluation/live-run-2026-12-10/` (`RUN-INFO.md` has the settings and the grader table).
+
+| | Single prompt (Claude) | Agent team (Codex + Claude in Herdr) |
+|---|---|---|
+| axe WCAG A/AA violations | 0 | 0 |
+| axe best-practice issues | 0 | 0 |
+| Hidden manual checks passed (11) | 11 | 11 |
+| Normal-use tests still passing (10) | 10 | 10 |
+| Tab stops with no visible focus | **1** (the map iframe again) | 0 |
+| Code review verdicts | n/a | REJECT → APPROVE |
+| Report review verdicts | n/a | REJECT → REJECT (hit the 2-round cap) |
+| Unqualified "compliant/certified" claims | none | none |
+
+What happened in the review loops:
+- **Code review, round 1 (Codex) rejected a real defect:** on the order form, an email address the browser itself flags as invalid could still submit the order. The fixer closed it in round 2 and the reviewer approved, with the scan at 0 and smoke tests 10/10. (`review-round-1.md`, `review-round-2.md`)
+- **Report review rejected twice.** Round 2 still found two problems: the summary had five sentences where the reporter role asks for three or four, and one sentence still said the "cursor moves" to the first invalid field. The coordinator stopped at the round limit as designed, so **the client report went out with these two small issues still open**. A third round or a human edit would close them.
+- The single prompt again left the decorative map iframe as an invisible Tab stop (WCAG 2.4.7), the same defect as in the rehearsal. The team did not.
+
+What did not work well, honestly:
+- **Wall-clock time is not comparable.** The grader reports ~94,000 s (~26 h) for the team against 317 s for the single prompt. Almost all of the team's time was spent waiting on unanswered permission prompts overnight, not working. I did not measure active agent time in this run.
+- **Permission prompts stalled the run four times.** The coordinator, the fixer and the reporter each stopped on a Claude Code "Do you want to proceed?" prompt, and both Codex panes stopped on an "Update available" screen. I answered them by hand (switching each Claude seat to auto mode).
+- **`dispatch.sh` did not notice a prompt.** Herdr reported the waiting fixer as `idle`, not `blocked`, so the script's blocked-agent check never fired. Three times the coordinator then sat waiting until I typed into its pane that the step was finished. A fix would be to check the pane text for a prompt, not only the agent status.
+- One run per condition, as before.
 
 ## 6. Prompt engineering techniques used
 
@@ -140,7 +166,7 @@ On gate 1: this is WCAG 2.4.7 (Focus Visible): a keyboard user lands on an invis
 ## 7. Limitations (what this does not show)
 
 - **Not a compliance certification.** axe-core finds only part of real accessibility problems. Nothing here was tested with real screen-reader users. The client report says so.
-- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI, and they only prove that my scripts and my reading of Herdr's commands agree with each other. The test is in the repo: `tests/plumbing-test.sh`. The first real Herdr run happens on my own machine; `scripts/save-run.sh` saves its files to `evaluation/live-run-<date>/`.
+- **Herdr itself was not run in my build environment.** Its installer and two of its build-dependency hosts were blocked there. I checked every `herdr` command against the Herdr 0.9.5 source code: `pane split <pane> --direction … --no-focus`, `agent start <name> --kind claude|codex|opencode --pane … -- args`, `agent prompt … --wait --timeout`, `tab create`, `pane run`, and the JSON fields read back. I then ran the whole one-command demo with stand-in programs in place of Herdr, Claude, Codex and OpenCode. The stand-ins test the plumbing (panes, handoffs, review loops, the blocked-agent path, grading), not the AI, and they only prove that my scripts and my reading of Herdr's commands agree with each other. The test is in the repo: `tests/plumbing-test.sh`. *Update 2026-12-10:* the real Herdr run has now been done on my own machine; see section 5b and `evaluation/live-run-2026-12-10/`. It worked end to end, but needed a human to answer permission prompts.
 - Small sample: one site, one run per condition.
 
 ## 8. Business notes and a future add-on
