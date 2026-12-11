@@ -4,10 +4,12 @@
   "private": true,
   "description": "One-person accessibility audit-and-fix studio run by an AI agent team (CS4680 Assignment 5)",
   "scripts": {
+    "sites": "node scripts/view-sites.js",
     "audit": "node studio/tools/audit.js",
     "smoke": "node studio/tools/smoke.js",
     "keys": "node studio/tools/keyboard-walk.js",
-    "grade": "node evaluation/grade.js"
+    "grade": "node evaluation/grade.js",
+    "walkthrough": "node evaluation/walkthrough.js"
   },
   "dependencies": {
     "axe-core": "^4.10.0",

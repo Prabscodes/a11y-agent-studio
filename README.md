@@ -7,6 +7,28 @@ CS4680 Assignment 5. I am the boss. A team of five AI agents running in **Herdr*
 - **Live Herdr run, all files:** [`evaluation/live-run-2026-12-10/`](evaluation/live-run-2026-12-10/) (settings and grader table in [`RUN-INFO.md`](evaluation/live-run-2026-12-10/RUN-INFO.md))
 - **How to run it:** [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) · **Results and grader:** [`evaluation/README.md`](evaluation/README.md)
 
+## For graders: check it yourself in about 5 minutes
+
+You need Node.js 18 or newer. No AI tools or Herdr are needed for these steps.
+
+```bash
+git clone https://github.com/Prabscodes/a11y-agent-studio && cd a11y-agent-studio
+npm install && npx playwright install chromium      # one time, about a minute
+npm run sites                                        # prints links to the three bakery sites
+```
+
+Open the printed links to click through the original site, the team's fixed site and the single-prompt site. To try the "dana@" difference, add an item on the Menu page, go to Order ahead, fill the form with the email `dana@` and press Place order: the team's site refuses it, the single-prompt site says "Thanks!".
+
+Re-check the published numbers (each takes about 20 seconds):
+
+```bash
+npm run grade -- evaluation/live-run-2026-12-10/team/final-site       # hidden grader: axe + 11 manual checks + 10 normal-use tests
+npm run grade -- evaluation/live-run-2026-12-10/baseline/site         # same grader, single-prompt site
+npm run walkthrough -- evaluation/live-run-2026-12-10/team/final-site # every button, link and form, keyboard only and on a phone screen
+```
+
+The walkthrough was written after the run, not before it, and it finds three real bugs that the team, its reviewer and my grader all missed (listed under the results table below). Opening the `.html` files directly by double-clicking also works in Chrome; the local server above is safer across browsers.
+
 ## Where each assignment requirement is met
 
 All evidence below is from the live run inside Herdr on 2026-12-10 (Codex auditor and reviewer, Claude Code coordinator, fixer and reporter).
@@ -35,11 +57,17 @@ All evidence below is from the live run inside Herdr on 2026-12-10 (Codex audito
 | Site still works (of 10 tests) | 10 | 10 |
 | Tab stops with no visible focus | 0 | 1 (map iframe) |
 | Order placed with invalid email `dana@` (checked after the run) | no | yes |
+| Phone-size home page: opened menu hidden behind the slideshow (checked after the run) | yes | no |
 | Code review | REJECT → APPROVE | no review |
 | Report review | REJECT → REJECT (2-round cap; two small items fixed by hand) | no review |
 | Time | not comparable: the team sat waiting overnight for my approval clicks | 317 s |
 
 The team did not fix better than one strong prompt; it **checked** better. Its reviewer caught an email bug that the single prompt shipped, and it left no invisible focus stop. What it did worse: far more time and tokens, permission prompts that needed a human, and a report loop that ran out of rounds on a formatting point. A clean axe scan is not proof of WCAG conformance.
+
+**An end-to-end walkthrough after the run** (`npm run walkthrough`, 79 checks on every link, button and form, by mouse, by keyboard and at phone size) found three real bugs in the team's shipped site that no agent, reviewer or grader check caught. I left the site exactly as the team shipped it:
+1. On a phone-size screen, the opened menu on the home page is drawn behind the slideshow, so its links cannot be seen or tapped (the client's original site had the same layout bug; the single prompt fixed it, the team did not).
+2. The newsletter form says "Subscribed!" when the email box is empty (also true of the single-prompt site and the original).
+3. If you click the dark area outside the allergen popup, the popup stays open and Esc stops closing it; the × button still works.
 
 An earlier dress rehearsal (headless, Claude models in every seat) is in [`evaluation/rehearsal-2026-12-08/`](evaluation/rehearsal-2026-12-08/) and section 4 of the write-up.
 
