@@ -125,7 +125,7 @@
   }
 
   // ---- File viewer dialog ----
-  var dlg = document.getElementById('viewer'), opener = null;
+  var dlg = document.getElementById('viewer'), opener = null, loadId = 0;
   function openFile(path, title, from) {
     opener = from || document.activeElement;
     document.getElementById('viewer-title').textContent = title;
@@ -134,11 +134,12 @@
     body.innerHTML = '<p>Loading…</p>';
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
     document.getElementById('viewer-close').focus();
+    var id = ++loadId;
     fetch(path).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-      .then(function (t) { body.innerHTML = md(t); body.scrollTop = 0; })
-      .catch(function () { body.innerHTML = '<p>Could not load this file. It is in the GitHub repository.</p>'; });
+      .then(function (t) { if (id === loadId) { body.innerHTML = md(t); body.scrollTop = 0; } })
+      .catch(function () { if (id === loadId) body.innerHTML = '<p>Could not load this file. It is in the GitHub repository.</p>'; });
   }
-  function closeFile() { if (dlg.open) dlg.close(); }
+  function closeFile() { loadId++; if (dlg.open) dlg.close(); }
   dlg.addEventListener('close', function () { if (opener && opener.focus) opener.focus(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) closeFile(); });
   document.getElementById('viewer-close').addEventListener('click', closeFile);
@@ -215,7 +216,7 @@
     var page = document.querySelector('input[name=page]:checked').value;
     var right = document.querySelector('input[name=right]:checked').value;
     var L = document.getElementById('left'), R = document.getElementById('right');
-    L.src = 'original/' + page; document.getElementById('left-open').href = 'original/' + page;
+    if (L.getAttribute('src') !== 'original/' + page) L.src = 'original/' + page; document.getElementById('left-open').href = 'original/' + page;
     R.src = right + '/' + page; document.getElementById('right-open').href = right + '/' + page;
     R.title = NAMES[right] + ', after fixes';
     document.getElementById('right-h').textContent = NAMES[right];
