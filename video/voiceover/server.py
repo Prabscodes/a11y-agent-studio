@@ -45,9 +45,13 @@ def build():
     for i, s in enumerate(SEGS):
         take = TAKES / f"{s['id']}.webm"
         if take.exists():
-            inputs += ["-i", str(take)]
-            parts.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,"
-                         f"highpass=f=80,loudnorm=I=-18:TP=-1.5,apad,atrim=0:{s['dur']},asetpts=PTS-STARTPTS[a{i}]")
+            # Normalise each take to a plain 48 kHz WAV first; loudnorm inside the big graph lost samples.
+            wav = HERE / ".captions" / f"{s['id']}.wav"; wav.parent.mkdir(exist_ok=True)
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(take), "-af",
+                            "aresample=48000,aformat=channel_layouts=stereo,highpass=f=80,loudnorm=I=-18:TP=-1.5,aresample=48000",
+                            str(wav)], check=True)
+            inputs += ["-i", str(wav)]
+            parts.append(f"[{n}:a]apad,atrim=0:{s['dur']},asetpts=PTS-STARTPTS[a{i}]")
             n += 1
         else:
             parts.append(f"[0:a]atrim={s['start']}:{s['start'] + s['dur']},asetpts=PTS-STARTPTS,"
