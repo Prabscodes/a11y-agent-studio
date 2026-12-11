@@ -60,7 +60,7 @@ const slides = {
     <p class="fade" data-at="1.8" style="margin:10px 0 0"><b>P1.</b> The draft <mark>implied screen-reader and phone-zoom results</mark> that nobody had tested.</p></div>
     <div class="doc fade" data-at="5.0" style="margin-top:16px"><div class="fn">output/report-review-round-2.md</div><span class="verdict rej">VERDICT: REJECT</span>
     <p style="margin:10px 0 0">Two small wording issues left. The loop stops at two rounds and hands them to me.</p></div></div>`),
-  s08_grader: page(`<div class="tag">Live run · grader never shown to any agent</div><div class="slide"><h2>Hidden grader: team vs one prompt</h2><div class="term">${[
+  s08_grader: page(`<div class="tag">Live-run results, condensed onto one screen · grader never shown to any agent</div><div class="slide"><h2>Hidden grader: team vs one prompt</h2><div class="term">${[
     ['<span class="b">$ node evaluation/grade.js</span> <span class="y">original site</span>', 0.3], ['  axe WCAG violations: <span class="r">73</span>   manual checks: <span class="r">0/11</span>', 1.0],
     ['<span class="b">$ node evaluation/grade.js</span> <span class="y">agent team (Herdr)</span>', 2.6], ['  axe WCAG violations: <span class="g">0</span>    manual checks: <span class="g">11/11</span>   invisible focus stops: <span class="g">0</span>', 3.3],
     ['<span class="b">$ node evaluation/grade.js</span> <span class="y">single prompt (Claude)</span>', 5.6], ['  axe WCAG violations: <span class="g">0</span>    manual checks: <span class="g">11/11</span>   invisible focus stops: <span class="r">1</span> <span class="r">(map iframe)</span>', 6.3], ['  <span class="r">email "dana@" still places an order</span> <span class="y">(checked after the run)</span>', 7.4]
