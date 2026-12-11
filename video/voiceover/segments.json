@@ -3,55 +3,55 @@
   "id": "s01_title",
   "start": 0,
   "dur": 8.61,
-  "text": "Lots of people shop with just a keyboard or a screen reader. Small business websites often lock them out."
+  "text": "Some people use only a keyboard, or a screen reader that reads pages aloud. Small shop websites often lock them out."
  },
  {
   "id": "s02_problem",
   "start": 8.61,
   "dur": 11.92,
-  "text": "Take my client, a small bakery. A customer couldn't order with her keyboard. Tab skipped every Add to order button, and the scanner flagged seventy-three violations."
+  "text": "My client is a bakery. Its Add to order buttons are just clickable boxes, not real buttons, so the Tab key skips them. An automated checker, axe, flagged seventy-three issues."
  },
  {
   "id": "s03_team",
   "start": 20.53,
   "dur": 14.09,
-  "text": "Small shops rarely pay for a full audit, so I run one with AI agents. Each has one job: audit, fix, review, or report. And a different AI does the reviewing."
+  "text": "Full audits are often too expensive for small shops, so my staff are AI agents. I only brief the coordinator. It hands each job to a specialist: audit, fix, review, report."
  },
  {
   "id": "s04_herdr",
   "start": 34.62,
   "dur": 8,
-  "text": "Why a different AI? So nobody approves their own work. One command starts the whole team."
+  "text": "The reviewer is a different AI, so no one grades their own work. One command starts them all."
  },
  {
   "id": "s05_audit",
   "start": 42.62,
   "dur": 8.37,
-  "text": "First, the auditor lists every barrier with proof, including problems a scanner can't see."
+  "text": "First, the auditor lists every barrier with evidence, including ones a scanner can't detect."
  },
  {
   "id": "s06_reject",
   "start": 50.99,
   "dur": 12.79,
-  "text": "Then the reviewer tries to break the fixes. In the live run, it caught an order form that still accepted a bad email address, and sent it back."
+  "text": "Then the reviewer tests the fixes. Here, the order form still accepted an email with nothing after the at sign, so it sent the work back to be fixed."
  },
  {
   "id": "s07_report",
   "start": 63.78,
   "dur": 10.7,
-  "text": "It also fact-checks the client report. It rejected the report twice, because a claim went further than the testing did."
+  "text": "It also checks the client's report against what we actually tested. It caught claims about screen readers that nobody had tried, and sent it back."
  },
  {
   "id": "s08_grader",
   "start": 74.48,
   "dur": 15.35,
-  "text": "A hidden grader then compared the team with one AI and a single prompt. Both passed all eleven checks. But the solo run left the map as an invisible keyboard stop."
+  "text": "I then compared the team with one AI given a single prompt, using eleven tests no agent ever saw. Both passed. But the solo AI left a spot where keyboard users can't see where they are."
  },
  {
   "id": "s09_verdict",
   "start": 89.83,
   "dur": 10.42,
-  "text": "So the team isn't a better fixer. What you're paying for is checking. It catches mistakes a single pass misses, even its own."
+  "text": "So the team doesn't fix better. It checks better. It catches mistakes a single pass misses, even its own."
  },
  {
   "id": "s10_after",
@@ -63,6 +63,6 @@
   "id": "s11_close",
   "start": 107.25,
   "dur": 6.24,
-  "text": "One honest limit: a scanner can't prove compliance. Real users still need to test it."
+  "text": "One honest limit: tests can't prove full accessibility. Real users still need to try it."
  }
 ]
